@@ -218,8 +218,30 @@ curl -s http://localhost:8080/api/v1/assess -H 'Content-Type: application/json' 
 
 ## Scale and cloud
 
+```mermaid
+flowchart LR
+    person([Person]) -->|types or pastes| web[React web app]
+    clinic([Clinic software]) -->|FHIR R4 bundle| api
+    web -->|values only| api[FastAPI]
+    subgraph server[API replica, stateless]
+        api --> rules[written rules]
+        api --> screens[screening models]
+    end
+    api -->|saved tests, encrypted| db[(PostgreSQL)]
+    api -->|rate-limit counters| redis[(Redis)]
+    train[training job] -->|sealed model files| screens
+```
+
 The API holds no state, so it scales by adding replicas. CI kills one during a run and checks that the site
-stays up, and [load-tests](loadtest/) one and three replicas.
+stays up. A [load test](loadtest/) with 30 clients sending without pause, on a 4-vCPU GitHub runner:
+
+| API replicas | Requests per second | 95 % answered within | Failed requests |
+|---|---|---|---|
+| 1 | 95 | 680 ms | 0 of 8,525 |
+| 3 | 218 | 280 ms | 0 of 19,440 |
+
+Every replica shared the same four processors, so this shows that replicas add capacity, not what a cloud
+deployment would reach.
 
 Terraform for [AWS](infra/aws) (ECS Fargate, ALB, WAF, RDS, ElastiCache), [Azure](infra/azure) (Container
 Apps, Front Door, PostgreSQL) and [GCP](infra/gcp) (Cloud Run, Cloud Armor, Cloud SQL), each checked by
