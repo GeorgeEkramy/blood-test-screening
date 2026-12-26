@@ -426,6 +426,41 @@ _LIST = [
     _make("bmi", "Body mass index", "kg/m²", "body", (10, 100), loinc="39156-5", nhanes="BMXBMI"),
 ]
 
+# How much a result moves in one healthy person from day to day (coefficient of variation, %), from the
+# biological variation database of Ricos and others (2014) as tabulated by Westgard QC. Tests not listed
+# have no figure there.
+WITHIN_PERSON = {
+    "hgb": 2.85,
+    "hct": 2.7,
+    "rbc": 3.2,
+    "mcv": 1.4,
+    "mch": 1.4,
+    "mchc": 1.06,
+    "rdw": 3.5,
+    "platelets": 9.1,
+    "wbc": 11.4,
+    "ferritin": 14.2,
+    "iron": 26.5,
+    "folate": 24.0,
+    "hba1c": 1.9,
+    "glucose": 5.6,
+    "creatinine": 5.95,
+    "urea": 12.1,
+    "alt": 19.4,
+    "ast": 12.3,
+    "alp": 6.45,
+    "ggt": 13.4,
+    "bilirubin": 21.8,
+    "albumin": 3.2,
+    "protein": 2.75,
+    "cholesterol": 5.95,
+    "triglycerides": 19.9,
+    "sodium": 0.6,
+    "potassium": 4.6,
+    "calcium": 2.1,
+    "tsh": 19.3,
+}
+
 ANALYTES: dict[str, Analyte] = {a.key: a for a in _LIST}
 
 

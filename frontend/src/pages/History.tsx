@@ -8,7 +8,8 @@ import { SeriesChart } from "../components/SeriesChart";
 import { Button, Card, Empty, ErrorNote, Loading, PageHeader, Select, Table } from "../components/ui";
 import * as api from "../lib/api";
 import { unitName, useTests } from "../lib/blood";
-import { dayOf, decimal, whole } from "../lib/format";
+import { changes } from "../lib/change";
+import { dayOf, decimal, percent, whole } from "../lib/format";
 import { notify } from "../lib/notify";
 import type { Report, Test } from "../lib/types";
 import { testName } from "../lib/words";
@@ -69,7 +70,16 @@ export default function History() {
       ) : (
         <div className="space-y-4">
           {/* Two people's numbers on one line would mean nothing. */}
-          {new Set(items.map((r) => r.person)).size === 1 ? <Trend reports={items} tests={tests.data} /> : <Card><p className="text-sm">{t("Choose one person to see how their numbers changed.")}</p></Card>}
+          {new Set(items.map((r) => r.person)).size === 1 ? (
+            <>
+              {items.length > 1 && <SinceLast reports={items} tests={tests.data} />}
+              <Trend reports={items} tests={tests.data} />
+            </>
+          ) : (
+            <Card>
+              <p className="text-sm">{t("Choose one person to see how their numbers changed.")}</p>
+            </Card>
+          )}
           <Card title={t("Saved tests")}>
             <Table caption={t("Saved tests")} head={[t("Date"), t("Name"), t("Status"), t("Results")]}>
               {items.map((report) => (
@@ -91,6 +101,33 @@ export default function History() {
         </div>
       )}
     </>
+  );
+}
+
+/** The newest saved test against the one before it: the list arrives newest first. */
+function SinceLast({ reports, tests }: { reports: Report[]; tests: Test[] }) {
+  const [after, before] = [reports[0]!, reports[1]!];
+  const found = changes(before, after, tests);
+  if (!found.length) return null;
+  return (
+    <Card title={t("Since the test before")} hint={t("Compared with {date}. A change is marked when it is bigger than the body and the laboratory usually vary on their own.", { date: dayOf(new Date(before.taken_on)) })}>
+      <Table caption={t("Since the test before")} head={[t("Test"), t("Before"), t("Now"), t("Change"), t("Meaning")]}>
+        {found.map((change) => (
+          <tr key={change.key}>
+            <th scope="row" className="px-3 py-2.5 text-start font-medium">
+              {testName(change.key)}
+            </th>
+            <td>{decimal(change.before)}</td>
+            <td>{decimal(change.after)}</td>
+            <td dir="ltr" className="whitespace-nowrap">
+              {change.percent > 0 ? "+" : ""}
+              {percent(change.percent / 100)}
+            </td>
+            <td className={change.real ? "font-semibold" : "text-ink-soft"}>{change.real ? t("Real change") : t("Usual variation")}</td>
+          </tr>
+        ))}
+      </Table>
+    </Card>
   );
 }
 

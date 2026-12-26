@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, Request
 
-from hemoscope_ml.analytes import ANALYTES
+from hemoscope_ml.analytes import ANALYTES, WITHIN_PERSON
 
 from ...core.errors import UnavailableError
 from ..deps import ip_limit
@@ -22,6 +22,7 @@ def reference() -> list[dict]:
             "male": a.male,
             "female": a.female,
             "loinc": a.loinc,
+            "variation": WITHIN_PERSON.get(a.key),
         }
         for a in ANALYTES.values()
     ]

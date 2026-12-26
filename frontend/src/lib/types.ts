@@ -36,6 +36,8 @@ export interface Test {
   units: string[];
   male: [number | null, number | null];
   female: [number | null, number | null];
+  /** How much this result moves in one healthy person, %. Null where no figure is published. */
+  variation: number | null;
 }
 
 export interface Flag {
