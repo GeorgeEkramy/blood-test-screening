@@ -6,6 +6,9 @@
 [![Security](https://github.com/GeorgeEkramy/blood-test-screening/actions/workflows/security.yml/badge.svg)](https://github.com/GeorgeEkramy/blood-test-screening/actions/workflows/security.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+**Try it: <https://hemoscope-blood-test.vercel.app>**: reading a test needs no account, and
+[*Try the demo*](https://hemoscope-blood-test.vercel.app/login) opens made-up saved tests and the admin screens.
+
 > **Not a medical device.** It suggests which test is worth asking a doctor about. It does not diagnose, and
 > it never says that somebody is healthy.
 
