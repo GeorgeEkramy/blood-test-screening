@@ -1,0 +1,1108 @@
+[
+ {
+  "cycle": "1999-2000",
+  "file": "DEMO",
+  "label": "Demographic Variables & Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/DEMO.xpt",
+  "sha256": "7d8a57b058a079947eac600e74624b218148d1c82f3aa6271d9691e70948ecc7"
+ },
+ {
+  "cycle": "1999-2000",
+  "file": "BMX",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BMX.xpt",
+  "sha256": "244afc7fdce654d926c35f01cd24fb76dfd039b329ddb412426f97bd237dc30a"
+ },
+ {
+  "cycle": "1999-2000",
+  "file": "LAB10",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB10.xpt",
+  "sha256": "a3120bfb316a1241051f2cc065c5c857bf6c6a9a9a467c8ac3617548464cc429"
+ },
+ {
+  "cycle": "1999-2000",
+  "file": "LAB10AM",
+  "label": "Plasma Fasting Glucose, Serum C-peptide & Insulin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB10AM.xpt",
+  "sha256": "49ea70029b8f2f23cbbd831cd81383f8c8a702b6d1aaee06570d4fa0110c5d4d"
+ },
+ {
+  "cycle": "1999-2000",
+  "file": "LAB11",
+  "label": "C-Reactive Protein (CRP)",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB11.xpt",
+  "sha256": "2c8d4bcf3e936b865e2b80f40734da7a009a246b8ddb0fd408be4458bd4e634b"
+ },
+ {
+  "cycle": "1999-2000",
+  "file": "LAB18",
+  "label": "Standard Biochemistry Profile & Hormones",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB18.xpt",
+  "sha256": "069c60134f23c2532d2e2326f830c9aab6194334b0707aa5c60f1261c858e802"
+ },
+ {
+  "cycle": "1999-2000",
+  "file": "LAB18T4",
+  "label": "Thyroid - Stimulating Hormone & Thyroxine (TSH & T4)",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB18T4.xpt",
+  "sha256": "2e7231faa81d13f97080e854975af2beb044f666c2607465c6b2293a448e1f12"
+ },
+ {
+  "cycle": "1999-2000",
+  "file": "LAB25",
+  "label": "Complete Blood Count with 5-part Differential - Whole Blood",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB25.xpt",
+  "sha256": "4f3f1c896129688242b2cfe283081a92c7df186108c10e4a0d643b0c255638c0"
+ },
+ {
+  "cycle": "1999-2000",
+  "file": "DIQ",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/DIQ.xpt",
+  "sha256": "01ee674a4c4191233d43212dc8cf50bb937c2450647087e223248d2ed858a6ab"
+ },
+ {
+  "cycle": "2001-2002",
+  "file": "DEMO_B",
+  "label": "Demographic Variables & Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/DEMO_B.xpt",
+  "sha256": "9f30da0792017a5cb8309f91e0a7445f3861a75a326a42aaf2e38fcbb3978c52"
+ },
+ {
+  "cycle": "2001-2002",
+  "file": "BMX_B",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/BMX_B.xpt",
+  "sha256": "4b637b8dc4bce9cd2f50ddc7a741ff5244a3a0e33807e9d8f9ce96e7151e6e55"
+ },
+ {
+  "cycle": "2001-2002",
+  "file": "L10_B",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L10_B.xpt",
+  "sha256": "bda6ff8113848db5eb507f9f2d1a7c5c3e8e170110c5a551c041329c9c195464"
+ },
+ {
+  "cycle": "2001-2002",
+  "file": "L10AM_B",
+  "label": "Plasma Fasting Glucose, Serum C-peptide & Insulin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L10AM_B.xpt",
+  "sha256": "14f2a63c43017af4e7ab56000cd672680540676a37f6283e9cfba1b678bbf479"
+ },
+ {
+  "cycle": "2001-2002",
+  "file": "L11_B",
+  "label": "C-Reactive protein (CRP), Fibrinogen, Bone Alkaline Phosphatase & Urinary N-telopeptides",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L11_B.xpt",
+  "sha256": "6e1b7eb3e46b2ef157fdb12d0412694a40f74a1464c4bf8311eba04bdf4bb637"
+ },
+ {
+  "cycle": "2001-2002",
+  "file": "L25_B",
+  "label": "Complete Blood Count with 5-part Differential - Whole Blood",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L25_B.xpt",
+  "sha256": "96f1c6dabf532609869a2f4d958859eb480ef0de383a5707ec39b7994d567047"
+ },
+ {
+  "cycle": "2001-2002",
+  "file": "L40_B",
+  "label": "Standard Biochemistry Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L40_B.xpt",
+  "sha256": "37dd267227ff15a56c1ab5f3796d6aa90dfbbfaf884b43182c84eae615dfdce3"
+ },
+ {
+  "cycle": "2001-2002",
+  "file": "L40FE_B",
+  "label": "Iron, Total Iron Binding Capacity (TIBC), & Transferrin Saturation",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L40FE_B.xpt",
+  "sha256": "94a5c8f94ba986c3d176f4bfde70c3280ea444eb5c3b1180b853265d4dece6e1"
+ },
+ {
+  "cycle": "2001-2002",
+  "file": "L40T4_B",
+  "label": "Thyroid - Stimulating Hormone & Thyroxine (TSH & T4)",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L40T4_B.xpt",
+  "sha256": "db9cb1db9669e4cb04ea825937dc5f41543626bfaf38ce3aa02e386fe243a177"
+ },
+ {
+  "cycle": "2001-2002",
+  "file": "DIQ_B",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/DIQ_B.xpt",
+  "sha256": "70e407739207abb531c6b9370435800050e8300b82c9a4d0970008a9d3db7d65"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "DEMO_C",
+  "label": "Demographic Variables & Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/DEMO_C.xpt",
+  "sha256": "7365051438ca3cba07aa893e80ddecc2230c46db71ddfe8a5596ad4939028c2e"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "BMX_C",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/BMX_C.xpt",
+  "sha256": "74dd48eb01753d995c00b8fbff23e331147964ece2e6414e839f158c97a5de21"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "L06MH_C",
+  "label": "Methylmalonic acid & Homocysteine",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L06MH_C.xpt",
+  "sha256": "97f6ea9db46b1ae853d48e026297e7a322424abe8ae042958675b7e77631dda5"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "L06NB_C",
+  "label": "Folate - RBC & Serum, and Vitamin B12",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L06NB_C.xpt",
+  "sha256": "01aba94bd6e0fa5f3d9636cb9ee897de78a64436c3ced38d4231d569880aec79"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "L06TFR_C",
+  "label": "Ferritin & Transferrin Receptor",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L06TFR_C.xpt",
+  "sha256": "d6426997aa6766f7dd95354ea88d4d6695e99859189847884e19c8545709c0e4"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "L10_C",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L10_C.xpt",
+  "sha256": "5519bc95a5bb122c800d3f0ae3df8d01e90010a51f90e66ddf96e1f4117b2db2"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "L10AM_C",
+  "label": "Plasma Fasting Glucose, Serum C-peptide & Insulin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L10AM_C.xpt",
+  "sha256": "aed9f099936c378579e418059e34a48f19f4af75a460d50e2504bc1375bc1631"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "L11_C",
+  "label": "C-Reactive Protein (CRP), Bone Alkaline Phosphatase (BAP) & Parathyroid Hormone (PTH)",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L11_C.xpt",
+  "sha256": "1e1fe87d7d77ec17f8a4c944dfc6d180f2f1cf3d9a4afbfa1b7bdf9bd8842cff"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "L24EPH_C",
+  "label": "Environmental Phenols",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L24EPH_C.xpt",
+  "sha256": "82afbd9b3b5466bb6f3fecaa64ed1c8c2d42afa15c972bb6d0ee20167097ccad"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "L25_C",
+  "label": "Complete Blood Count with 5-part Differential - Whole Blood",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L25_C.xpt",
+  "sha256": "adcc59fe717e2627f8094a68c39d70c50fe650c2352f3cc44a243f724e9db42e"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "L40_C",
+  "label": "Standard Biochemistry Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L40_C.xpt",
+  "sha256": "ed94ade5ae696124eb4c8ed3fa98a9ca844479e04c882047e1df4757db864e8b"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "L40FE_C",
+  "label": "Iron, Total Iron Binding Capacity (TIBC), & Transferrin Saturation",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L40FE_C.xpt",
+  "sha256": "d3478473e04d883914e58eaf50c8b6a510f50348e2398a76acfcfa0963d9e712"
+ },
+ {
+  "cycle": "2003-2004",
+  "file": "DIQ_C",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/DIQ_C.xpt",
+  "sha256": "977db92a043efd2daaa1c99a4b73408f4868d312387e150b90eb6b5f1d18f31d"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "DEMO_D",
+  "label": "Demographic Variables & Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DEMO_D.xpt",
+  "sha256": "8b4b5a452a2a22fe1722648e30f95bf77f76d3a067874308edf7ae8feddca559"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "BMX_D",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BMX_D.xpt",
+  "sha256": "20e20b3e2ba964e4eca67d1c688f2c318aa441050f1a838c1f4678cb79b385fc"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "B12_D",
+  "label": "Vitamin B12",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/B12_D.xpt",
+  "sha256": "bb2022cf0b02f42adb4dbcb089caeb1d246a31917b4b8593006d2f7187f0485b"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "BIOPRO_D",
+  "label": "Standard Biochemistry Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BIOPRO_D.xpt",
+  "sha256": "2f4120bde7829d69bd9d8c7dee4249dd3341248a71ab1d03a6869ea22189770b"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "CBC_D",
+  "label": "Complete Blood Count with 5-Part Differential - Whole Blood",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/CBC_D.xpt",
+  "sha256": "99275bb5ea243bc3618f5314733ec4031de8979654fa866de28776d507fea62b"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "CRP_D",
+  "label": "C-Reactive Protein (CRP)",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/CRP_D.xpt",
+  "sha256": "730b5b83c0f8ce863a9a430159773e9dc0b22d7348f346744322da936bcf2d4c"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "EPH_D",
+  "label": "Environmental Phenols & Parabens",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/EPH_D.xpt",
+  "sha256": "07b10a82cce58dfef1f27e31d2f905a9d5a84b8e067d752c18237eab667bb63c"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "FERTIN_D",
+  "label": "Ferritin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/FERTIN_D.xpt",
+  "sha256": "af78165c7d5c11b3bb93bc17d437a11442ef4e48b95342d62b0e766cd461a074"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "FETIB_D",
+  "label": "Iron, Total Iron Binding Capacity (TIBC), & Transferrin Saturation",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/FETIB_D.xpt",
+  "sha256": "bffaa50608d55ed7eef33cbb07327555b69333c5f6b11ff5031db908afde6341"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "FOLATE_D",
+  "label": "Folate - RBC & Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/FOLATE_D.xpt",
+  "sha256": "fbe83a287ea9e67866d80d1b75dc8da35a3c51f67cc0da788b3c3c53975d2de2"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "GHB_D",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/GHB_D.xpt",
+  "sha256": "1d0e360799c08b568508314cd5e47198e0f61bcc3b6b2148555a9c599b8a3f29"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "GLU_D",
+  "label": "Plasma Fasting Glucose & Insulin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/GLU_D.xpt",
+  "sha256": "4231e1ed4e4b8c31460ba6dc35bdfe690b4ba1538c1e2cc61b5e097963032c62"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "PTH_D",
+  "label": "Parathyroid Hormone",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/PTH_D.xpt",
+  "sha256": "92edea59d2f1a9227f4025776cf54f088ad5e8f064311c933958b66399c08c0a"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "TFR_D",
+  "label": "Transferrin Receptor",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/TFR_D.xpt",
+  "sha256": "bd55f799de6b3219f14c5e3b60daced6db2dba325365e3d184db123409e592f0"
+ },
+ {
+  "cycle": "2005-2006",
+  "file": "DIQ_D",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DIQ_D.xpt",
+  "sha256": "a8dd1a6f152c011134a5aed664b7d7d6c2bbc58fafd13ace9dfedec4cb456cf9"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "DEMO_E",
+  "label": "Demographic Variables & Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DEMO_E.xpt",
+  "sha256": "6a378dc41b5f5bed8397a590aba248dfbf5da21eae520eac8fbb7d6a3377eeee"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "BMX_E",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/BMX_E.xpt",
+  "sha256": "d8638573e88b665774132cca166711de8e5ac01d120d0c2340f3f1cebc0127d6"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "BIOPRO_E",
+  "label": "Standard Biochemistry Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/BIOPRO_E.xpt",
+  "sha256": "bb3d2a5cc4acfeecfd6cbd93acf6539ece670a2cf9e879540c8d7316451e9414"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "CBC_E",
+  "label": "Complete Blood Count with 5-part Differential - Whole Blood",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/CBC_E.xpt",
+  "sha256": "a583526cca5fa953e8b4b0538b0e344126e8ca30e0e580cedb02cf176c6b0ba3"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "CRP_E",
+  "label": "C-Reactive Protein (CRP)",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/CRP_E.xpt",
+  "sha256": "349078a774a993a262c83d8d6513cb6de14152abaf0c396d52f8d64da387ef8f"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "EPH_E",
+  "label": "Environmental Phenols",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/EPH_E.xpt",
+  "sha256": "06d4f53684df63348b213930f1298a3b9b91691405f1c6db7b50b0b38ec5f498"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "FERTIN_E",
+  "label": "Ferritin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/FERTIN_E.xpt",
+  "sha256": "143833e805d3a7b87f1470775ca88d90397be1ed3266bdbb35ff08d14f2ecba7"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "FOLATE_E",
+  "label": "Folate - RBC & Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/FOLATE_E.xpt",
+  "sha256": "c473223c30f20a5a70f5009f360028a2e39bd9a1d49110d73b4412acc5746e76"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "FOLFMS_E",
+  "label": "Folate Forms - Individual - Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/FOLFMS_E.xpt",
+  "sha256": "212ff3f9a6555666f6535ac4d463b9b99ea8e2e9c605053b96fd6e9c343f05d0"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "GHB_E",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/GHB_E.xpt",
+  "sha256": "715aa132fd49f1e1fd194ec8a663920ae5b3c3211dd8c44e3b7d239a16e692f6"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "GLU_E",
+  "label": "Plasma Fasting Glucose & Insulin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/GLU_E.xpt",
+  "sha256": "ab75f5f9a1baa31119a197e75337fac99fa67d4c68c15c9fae389bcd475d2f0b"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "TFR_E",
+  "label": "Transferrin Receptor",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TFR_E.xpt",
+  "sha256": "53264c3e61843f99214cb072170b6e3d7bb74283bbb586096a44036b84603566"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "THYROD_E",
+  "label": "Thyroid Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/THYROD_E.xpt",
+  "sha256": "ad5a8a51e4ff770ae3f15724b3450b61041605a39d15a7b618ce167432c326e3"
+ },
+ {
+  "cycle": "2007-2008",
+  "file": "DIQ_E",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DIQ_E.xpt",
+  "sha256": "1e5163ec444466e4689cea73da158eb71637980c908b284497afed219e1f3ffa"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "DEMO_F",
+  "label": "Demographic Variables & Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/DEMO_F.xpt",
+  "sha256": "16b845e3f7b857185aa516639f65f1c945453595ba61a1c8442d2cdfd63312dc"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "ARX_F",
+  "label": "Arthritis Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/ARX_F.xpt",
+  "sha256": "62a958781a9c9b341f7220d30211c76d75eb76a08a38fbaf139d804b58ff28a4"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "BMX_F",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BMX_F.xpt",
+  "sha256": "45d316dfaa0c22275278185fa8e6fe1da9530573edc4bea7678802891600ac7f"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "BIOPRO_F",
+  "label": "Standard Biochemistry Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BIOPRO_F.xpt",
+  "sha256": "ae94854506da5f2b5e2e96933e7cbfa90619b40617d0be31995d8ca5b95f3571"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "CBC_F",
+  "label": "Complete Blood Count with 5-part Differential - Whole Blood",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/CBC_F.xpt",
+  "sha256": "2ea180b5931f0c62c76df61a7dfbb05d84a2ddcbf0e9e3db76661d38f68a47af"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "CRP_F",
+  "label": "C-Reactive Protein (CRP)",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/CRP_F.xpt",
+  "sha256": "dc24629fb6434a88ae95e3c26b19f9dd3c19b026360a1c836bd2fa3497bd631a"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "EPH_F",
+  "label": "Environmental Phenols",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/EPH_F.xpt",
+  "sha256": "2839d97499141e42e31b7d1e98d61fa727a6d17b1d5cea21c3a6dc9378e82782"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "FERTIN_F",
+  "label": "Ferritin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/FERTIN_F.xpt",
+  "sha256": "41123f153ced921d2fbe4fe7b0ad4d2e165a528d62c7258acdcd72d8e5bb7fce"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "FOLATE_F",
+  "label": "Folate - RBC & Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/FOLATE_F.xpt",
+  "sha256": "2ac6aad393f6ab27eeec87e80503fb5eb5e6ae99368dece739faf0025ce0cdbf"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "GHB_F",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/GHB_F.xpt",
+  "sha256": "a16f705bb03ec8ea0438102b2d2dd782278655ba435e351a8b9c1b6249a0b947"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "GLU_F",
+  "label": "Plasma Fasting Glucose & Insulin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/GLU_F.xpt",
+  "sha256": "c25f662b531e7d33e703d0feb28f96697a886326dc6a77f812fe4a2c002b853d"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "TFR_F",
+  "label": "Transferrin Receptor",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/TFR_F.xpt",
+  "sha256": "365726a715d1633bf794a0149f8495461ee7ea947dc20d1a93e7f68315972cf8"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "THYROD_F",
+  "label": "Thyroid Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/THYROD_F.xpt",
+  "sha256": "569c3c076ecc44891340807403faeb38d78b54ebe59c82efeffe1ef45b298ec1"
+ },
+ {
+  "cycle": "2009-2010",
+  "file": "DIQ_F",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/DIQ_F.xpt",
+  "sha256": "a968cfb16a967dc13ebc4aa2a529e94d2cd657b1505123aed04eab53881904a9"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "DEMO_G",
+  "label": "Demographic Variables & Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/DEMO_G.xpt",
+  "sha256": "caeb745237946e03dc971d5b901771cdd6b66755e6c2796e3400e6f4271a7c7b"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "BMX_G",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/BMX_G.xpt",
+  "sha256": "663eefcd2348ebcf19f6243d9f62d3e3ef18b5d1472ef240630b6a7cffb3c137"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "BIOPRO_G",
+  "label": "Standard Biochemistry Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/BIOPRO_G.xpt",
+  "sha256": "885e43906efe73078252b93c1e81398ff7b4d26bddf90932cbe7d713f3793582"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "CBC_G",
+  "label": "Complete Blood Count with 5-part Differential - Whole Blood",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/CBC_G.xpt",
+  "sha256": "9a7a3f220eb26c6eadf63bb806383eb786da834b63d0cc6158af76d3265e6c4f"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "EPH_G",
+  "label": "Environmental Phenols & Parabens",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/EPH_G.xpt",
+  "sha256": "c3b95ad28cf80ba8fd7c001d209e361ff88dd15fe0da09bcc3c46c002e9ed937"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "FOLATE_G",
+  "label": "Folate - RBC",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/FOLATE_G.xpt",
+  "sha256": "89a203c6ad095b11b8226f17d272cbef1a36a205e7a00e275e256c324832fd52"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "FOLFMS_G",
+  "label": "Folate Forms - Total & Individual - Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/FOLFMS_G.xpt",
+  "sha256": "3a6c225d4d99a344a7d2715587d4108fc396155c610cfb7e95ea99109e630a1b"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "GHB_G",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/GHB_G.xpt",
+  "sha256": "9560ec2ce634b61d2c58cdb3fd7a8b0c2695c8facd57d05a75db1cc7db837c99"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "GLU_G",
+  "label": "Plasma Fasting Glucose & Insulin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/GLU_G.xpt",
+  "sha256": "760fc46cb217c5684d82dfd62b41b567e5bc488debb42099a41327f7c2a2c571"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "MMA_G",
+  "label": "Methylmalonic Acid",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/MMA_G.xpt",
+  "sha256": "b265c5b5a848b6ebbbf83e391ea0a6d3159823c5bc03d171b051ae867a1349ed"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "THYROD_G",
+  "label": "Thyroid Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/THYROD_G.xpt",
+  "sha256": "cd9e3b167c1366fd4bf21f4764782e60ccef4ddc74fa32f26189bd8890c1b263"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "VID_G",
+  "label": "Vitamin D",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/VID_G.xpt",
+  "sha256": "ad702c6f3071d7000e68a71d239300963028c6c468a11ec095ec2913fd4f6fb6"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "VITB12_G",
+  "label": "Vitamin B12",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/VITB12_G.xpt",
+  "sha256": "6a3c6fe7e2f9e52ddf541ba59ea040f40fbd7f4e7e916574d783d27f963b2861"
+ },
+ {
+  "cycle": "2011-2012",
+  "file": "DIQ_G",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/DIQ_G.xpt",
+  "sha256": "39bc6cc960f9c8055f3d35ad9c14cd41e5dfcfc9ecb6909a9156b60dc024dafb"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "DEMO_H",
+  "label": "Demographic Variables and Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/DEMO_H.xpt",
+  "sha256": "c0e86895054672f36aa2c36f47220e8c99570bc8810d83723421fb4858485e91"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "BMX_H",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/BMX_H.xpt",
+  "sha256": "8aa63efc63fa0f0daee347ee66b92366d656b0680f5dd04a8f990c9d8c7f694b"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "BIOPRO_H",
+  "label": "Standard Biochemistry Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/BIOPRO_H.xpt",
+  "sha256": "50711bbcd30eba92caa37258755e2b63a028ce4a47a59570016d4eb2800ad527"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "CBC_H",
+  "label": "Complete Blood Count with 5-part Differential - Whole Blood",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/CBC_H.xpt",
+  "sha256": "649ffcc5c40fbb401fa070d4c5d544a9abed262dcd4da3b73dccb391e5d30556"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "FOLATE_H",
+  "label": "Folate - RBC",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/FOLATE_H.xpt",
+  "sha256": "9849638ce3596f36f6f2eb2af64a2f2ae435d232018c9449b4e9f5923f8e05c2"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "FOLFMS_H",
+  "label": "Folate Forms - Total & Individual - Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/FOLFMS_H.xpt",
+  "sha256": "ca1276061d4ccf1c6da0090995b817ced08fc667f534a7b377f7d58928234634"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "GHB_H",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/GHB_H.xpt",
+  "sha256": "568b84c7685a87e96d9a22c24ae34fad76d1a2d2f0aa0b3416483827543f42b8"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "GLU_H",
+  "label": "Plasma Fasting Glucose",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/GLU_H.xpt",
+  "sha256": "212399861cac1050b69a2f8f835e5c6d3c77933b5582803343b94a347f96c9ba"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "MMA_H",
+  "label": "Methylmalonic Acid",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/MMA_H.xpt",
+  "sha256": "39ab0a69436084c9916f1eac9d38f58499d07220179a7e2e5d33afb9ce766175"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "VID_H",
+  "label": "Vitamin D",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/VID_H.xpt",
+  "sha256": "04ae21441d0588baf58cf8d1763f027ad1e79df2f58700fb5e480ec1b60041ab"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "VITB12_H",
+  "label": "Vitamin B12",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/VITB12_H.xpt",
+  "sha256": "8bc70989eb0b2d818eca08b32d767aa050a82ee60168e1e58685207b3dbc0009"
+ },
+ {
+  "cycle": "2013-2014",
+  "file": "DIQ_H",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/DIQ_H.xpt",
+  "sha256": "700ee70e7307215c07632046feb6c6eda294dc6d2c5088a0e408e1fb8b855511"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "DEMO_I",
+  "label": "Demographic Variables and Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DEMO_I.xpt",
+  "sha256": "c5932574cffe8ae6346beffcd857351af9c0bb2c46d9eb16d2b0cc11d5b6c0ea"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "BMX_I",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BMX_I.xpt",
+  "sha256": "d6f98906c7d01bac2cefb83f29541b59768aef2447b47292f309b43511e1c0c5"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "BIOPRO_I",
+  "label": "Standard Biochemistry Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BIOPRO_I.xpt",
+  "sha256": "8905ba4cde08d183d754c77bef95be6141dd79e0ce68a093498ac2e94e61ca15"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "CBC_I",
+  "label": "Complete Blood Count with 5-Part Differential - Whole Blood",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/CBC_I.xpt",
+  "sha256": "97951bf0447064dfa90038209aa5c725761d7f0d74fe650e7631683f2571f596"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "FERTIN_I",
+  "label": "Ferritin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/FERTIN_I.xpt",
+  "sha256": "41901f39ca9c4268fa3da00deae20a7c967f20342ba443f24d2bdc1283db01b2"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "FOLATE_I",
+  "label": "Folate - RBC",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/FOLATE_I.xpt",
+  "sha256": "0b3fd338484399933dee6715eaec1c135de057bb2c9d8a5f7b707c61f367e5bd"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "FOLFMS_I",
+  "label": "Folate Forms - Total & Individual - Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/FOLFMS_I.xpt",
+  "sha256": "f03e0ebdc35be307e25fb5d3bd9e038699f43520f5417ec16fe886cb86d03843"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "GHB_I",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/GHB_I.xpt",
+  "sha256": "87bd5c552f50b6c0e49d2b13e234c72e09fd79bd7523ce68eedd6ae26821acf9"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "GLU_I",
+  "label": "Plasma Fasting Glucose",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/GLU_I.xpt",
+  "sha256": "247662bd22aa942dcec155c4d6a5d178b9286783e96b2127373535efda498984"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "HSCRP_I",
+  "label": "High-Sensitivity C-Reactive Protein (hs-CRP)",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/HSCRP_I.xpt",
+  "sha256": "63abbde58514cb192e187e1f84e470834ddb289923a6a3530efeee72ec28a317"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "TFR_I",
+  "label": "Transferrin Receptor",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/TFR_I.xpt",
+  "sha256": "cacac55615ebcabef07652ed41ab7abc569c707b6a7d7a12c20f1a2adf1f1621"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "VID_I",
+  "label": "Vitamin D",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/VID_I.xpt",
+  "sha256": "19f01ee465b8c4bfeab0b80d86b4eddcdbf680a03c7ea733fe05bcfde3e9b64f"
+ },
+ {
+  "cycle": "2015-2016",
+  "file": "DIQ_I",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DIQ_I.xpt",
+  "sha256": "d2dbda7ced668a59a1a34fb9ad3c5665153ba85d5be2b8a9956294f38d0e024e"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "DEMO_J",
+  "label": "Demographic Variables and Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.xpt",
+  "sha256": "88d85ef17de8da34e4f61326f4dda429e6d3c090d66f992a2149469b1346ea31"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "BMX_J",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.xpt",
+  "sha256": "d23403a52dd8390d59b3ceae5a717d16a7eea0b26df9f357bb5c0d5dbc0421f4"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "LUX_J",
+  "label": "Liver Ultrasound Transient Elastography",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/LUX_J.xpt",
+  "sha256": "25aa0c1d9524109f36b3faf015d9f7a15ef9f054f2c342687137b550a5e6c798"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "BIOPRO_J",
+  "label": "Standard Biochemistry Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BIOPRO_J.xpt",
+  "sha256": "d8a35c605a4ed7261d4d7494c89edb5032f8f8b62b5ab9c24ff3db11ce0b0441"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "CBC_J",
+  "label": "Complete Blood Count with 5-Part Differential",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/CBC_J.xpt",
+  "sha256": "f1453c652dcbfda948eaba8fee7fcb8a8679331f7ac9cf1f8ddb62311a11aa6b"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "FERTIN_J",
+  "label": "Ferritin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FERTIN_J.xpt",
+  "sha256": "2cb6e590e42650da8006678a2dcfe94489bd84fb57bf9aecdbefb858e14b3985"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "FETIB_J",
+  "label": "Iron Status - Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FETIB_J.xpt",
+  "sha256": "dba5991759d6deeab97d84e62bfeab707bcd3da2e288cf88068cfd4bdac0ca94"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "FOLATE_J",
+  "label": "Folate - RBC",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FOLATE_J.xpt",
+  "sha256": "a18c113e58702008de3aeffeac0335464a69840b5db667ee4d121c2e0727dcc0"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "FOLFMS_J",
+  "label": "Folate Forms - Total & Individual - Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FOLFMS_J.xpt",
+  "sha256": "3c1630604a36f00b4897e5bba4ec28e3894049d99b3f45d47333dcd50b002edc"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "GHB_J",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/GHB_J.xpt",
+  "sha256": "d43c141c4a8fe23800ae4cd6bfd53f6da9566e6027df41c506eef5dd6410122e"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "GLU_J",
+  "label": "Plasma Fasting Glucose",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/GLU_J.xpt",
+  "sha256": "70455dc37ac7c75433fbdf54344192c6b3d6dbe498fb1f7a0e3d995ae208d60d"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "HSCRP_J",
+  "label": "High-Sensitivity C-Reactive Protein",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/HSCRP_J.xpt",
+  "sha256": "16faa439ecb11267b649bb7ec8cab65ed9a2d8331ad6bb727dff2cd2331b8330"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "TFR_J",
+  "label": "Transferrin Receptor",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/TFR_J.xpt",
+  "sha256": "59baf90bb31bc742ea3c3eb6fc6bb307433f99404e78670b4f6c5e8260d58a3a"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "VID_J",
+  "label": "Vitamin D",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/VID_J.xpt",
+  "sha256": "33126a2710c0dfaff0f4e74d15781c831da925a0e8f03f6196e6c5c39911eab9"
+ },
+ {
+  "cycle": "2017-2018",
+  "file": "DIQ_J",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DIQ_J.xpt",
+  "sha256": "0f53e32c28d9568dad9d88d21fcb74a454bd1db4ccb1904e00f4db467a9c721f"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_DEMO",
+  "label": "Demographic Variables and Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.xpt",
+  "sha256": "789bf14becd80b447ea581b06adaff5c3b8157fafae9aa46ef3e77699528ac59"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_BMX",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BMX.xpt",
+  "sha256": "b5770ab6e6b734c19f14283418067ffb55c8f300e5d508aeee2acad68672d1e9"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_LUX",
+  "label": "Liver Ultrasound Transient Elastography",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_LUX.xpt",
+  "sha256": "7ef4d97f2683b2cc66b542abdd22a969f44be40fee4eb1846d6e39a7683a071b"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_BIOPRO",
+  "label": "Standard Biochemistry Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BIOPRO.xpt",
+  "sha256": "4be4d3c1aa3b0a12643bf376721b7711ca37aadd279003d4161de5cb2b94b1ec"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_CBC",
+  "label": "Complete Blood Count with 5-Part Differential in Whole Blood",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_CBC.xpt",
+  "sha256": "4f60d50e23b8c44c14ae8218ce319013b996984b4dc4e23c7a901360dcf8247f"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_FERTIN",
+  "label": "Ferritin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_FERTIN.xpt",
+  "sha256": "b022eab829ce0b5a4a080410efb38c44e9770265c7ebcc9fe42d9aa2c0b233ca"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_FETIB",
+  "label": "Iron Status - Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_FETIB.xpt",
+  "sha256": "b9c1cabdcc3e69449866d23235bafc359b5a4cd959664980d4edc58a2d1ed89d"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_FOLATE",
+  "label": "Folate - RBC",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_FOLATE.xpt",
+  "sha256": "f6343d4385568bdd7af4b395934ccf3f3a24fd189e92d2a628b5fd0eaaffcf6e"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_FOLFMS",
+  "label": "Folate Forms - Total & Individual - Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_FOLFMS.xpt",
+  "sha256": "9102a1aaaffc28a71a37cbd2504220e0d6a79b77c53189b966ffc47fd41537b0"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_GHB",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_GHB.xpt",
+  "sha256": "528a9a1b18791a4eb0149aefd009513d7fb478f4821953a7297f247ed3edcced"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_GLU",
+  "label": "Plasma Fasting Glucose",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_GLU.xpt",
+  "sha256": "2bc0a59f482c57066e86be88ec782f5332537c5743b6fc376f2e823b1f776227"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_HSCRP",
+  "label": "High-Sensitivity C-Reactive Protein",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_HSCRP.xpt",
+  "sha256": "ac39f635a2b3439b7e50dc23770f06f79056cb15f683a5948ad502b44b255616"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_TFR",
+  "label": "Transferrin Receptor",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_TFR.xpt",
+  "sha256": "df1ff1ca952cf730a5d4853b98345745d45bafe5ee532fa37741351ed7d5ac07"
+ },
+ {
+  "cycle": "2017-2020",
+  "file": "P_DIQ",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DIQ.xpt",
+  "sha256": "d43a9c0d6b21a755974eb4a1369bb9048482c933a0df8067b5ae710e21edb06b"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "DEMO_L",
+  "label": "Demographic Variables and Sample Weights",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.xpt",
+  "sha256": "e1004b2abfac276b4076d3dad87720cbbbc4beb5f3db66164c1c260fc14374ed"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "BMX_L",
+  "label": "Body Measures",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BMX_L.xpt",
+  "sha256": "6202cd66ec295635ffc0865073803ad048a26567ce14516f56315bbf19ca58ee"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "LUX_L",
+  "label": "Liver Ultrasound Transient Elastography",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/LUX_L.xpt",
+  "sha256": "05980ed9f80b8921a38ea1477ffd09bc81d04015c1be14cec8e9d8e70431748b"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "BIOPRO_L",
+  "label": "Standard Biochemistry Profile",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.xpt",
+  "sha256": "845a123164801f7342503c55c370d9622ca3c2ce50c8fd79c3ebfd669441642e"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "CBC_L",
+  "label": "Complete Blood Count with 5-Part Differential in Whole Blood",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/CBC_L.xpt",
+  "sha256": "79fecbc5a45380f80cc863e85fc67ff4ac489046442e678ffae5bb72179e5350"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "FERTIN_L",
+  "label": "Ferritin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/FERTIN_L.xpt",
+  "sha256": "533399a5fc4f6d7d3868299a48b0d75c98ec8ac0cefb7a67b820583f25948b43"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "FFMR_L",
+  "label": "Folate Forms - Total & Individual \u2013 Washed RBCs",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/FFMR_L.xpt",
+  "sha256": "e0ee7f6f9a0fdc2152b0fa988ed080b0d15e8bc7ade1eec87a4eed0522b56078"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "FOLATE_L",
+  "label": "Folate - RBC",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/FOLATE_L.xpt",
+  "sha256": "6540c73f6d721c5949058ef3c2f71641d96484834c3ec5b587309d303f0eb9eb"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "FOLFMS_L",
+  "label": "Serum Folate Forms - Total & Individual - Serum",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/FOLFMS_L.xpt",
+  "sha256": "6853309768caad29565104048dae5915e6edf0f59a3945d0d3311ae4f64f70a4"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "GHB_L",
+  "label": "Glycohemoglobin",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/GHB_L.xpt",
+  "sha256": "d8fb3cb02d33488e0e98ef51e3b1fe2286005ee276dbca2007da062af6bbdd32"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "GLU_L",
+  "label": "Plasma Fasting Glucose",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/GLU_L.xpt",
+  "sha256": "087f4bdd6826fecc1be55f1d6d850da24c5b818f5e99a9f132a6a845a63074f3"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "HSCRP_L",
+  "label": "High-Sensitivity C-Reactive Protein",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/HSCRP_L.xpt",
+  "sha256": "90a3efea34d71eba7616af98a4226de8eafcb677532e992dd309dc8c3ca36b69"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "TFR_L",
+  "label": "Transferrin Receptor",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TFR_L.xpt",
+  "sha256": "8b7ab78c5c41d9da90f1fff01520a6771922229018e6b3a18c144128d0114a67"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "VID_L",
+  "label": "Vitamin D",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/VID_L.xpt",
+  "sha256": "caf5e494e5122a1a5159aa60f4b524c03502cecb3381bb0b6b630b42a101330b"
+ },
+ {
+  "cycle": "2021-2023",
+  "file": "DIQ_L",
+  "label": "Diabetes",
+  "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.xpt",
+  "sha256": "c660ab8ba5cc8b6f804241345d261384ac90dae28cd5a84945d2f5a11a7e7e20"
+ }
+]
