@@ -36,7 +36,7 @@ server {
     real_ip_header ${REAL_IP_HEADER};
 
     gzip on;
-    gzip_types text/css application/javascript application/json image/svg+xml;
+    gzip_types text/css application/javascript text/javascript application/json image/svg+xml;
 
     proxy_http_version 1.1;
     proxy_set_header Connection "";

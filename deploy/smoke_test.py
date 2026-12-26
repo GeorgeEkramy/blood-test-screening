@@ -8,6 +8,7 @@ The last check uses up the sign-in rate limit, so wait a minute before running i
 import http.client
 import json
 import os
+import re
 import secrets
 import sys
 import urllib.error
@@ -63,6 +64,19 @@ check("health check", request("GET", "/healthz")[0] == 200)
 
 status, headers, page = request("GET", "/about")  # a client-side route
 check("console is served, including deep links", status == 200 and b'id="root"' in page)
+
+
+def first(pattern: str, path: str) -> str:
+    """The first match in a page or script: the build gives its files new names every time."""
+    found = re.search(pattern, request("GET", path)[2].decode()) if path else None
+    return found[0] if found else ""
+
+
+entry = first(r"/assets/index-[\w-]+\.js", "/")
+front = first(r"Check-[\w-]+\.js", entry)
+worker = first(r"pdf\.worker[\w.-]*\.mjs", front and f"/assets/{front}")
+kind = request("GET", f"/assets/{worker}")[1].get("Content-Type", "") if worker else ""
+check("the PDF reader's worker is served as a script", "javascript" in kind)
 check("content security policy", "script-src 'self'" in headers.get("Content-Security-Policy", ""))
 sniffing = headers["X-Content-Type-Options"]
 check("no framing, no sniffing", headers["X-Frame-Options"] == "DENY" and sniffing == "nosniff")
