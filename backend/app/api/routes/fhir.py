@@ -10,6 +10,7 @@ from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from hemoscope_ml.analytes import ANALYTES
+from hemoscope_ml.rules import Circumstances
 
 from ...core.errors import InvalidInputError
 from ...services.reading import canonical
@@ -88,7 +89,7 @@ def _measurements(resources: list[dict]) -> dict[str, tuple[float, str | None]]:
 def assess_bundle(body: Bundle, request: Request) -> dict:
     resources = [e["resource"] for e in body.entry if isinstance(e.get("resource"), dict)]
     age, male = _patient(resources)
-    found = reading(request, canonical(_measurements(resources)), age, male, False)
+    found = reading(request, canonical(_measurements(resources)), age, male, Circumstances())
     entries = [
         {
             "resourceType": "RiskAssessment",

@@ -68,6 +68,9 @@ class Report:
     male: bool
     pregnant: bool
     created_by: str
+    trimester: int | None = None
+    cigarettes: int = 0
+    elevation: int = 0
     id: int | None = None
     created_at: datetime | None = None
 
