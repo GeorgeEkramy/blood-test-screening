@@ -64,6 +64,7 @@ flowchart LR
 - **Estimates what nobody measured**, and says "cannot tell" when it cannot.
 - **Explains itself**: which inputs moved each estimate, and how common the problem was in the test group.
 - **Flags results that cannot wait.**
+- **Reminds you** to test again: a calendar file, made on your device.
 - **Moves the anaemia limit** for pregnancy (by trimester), smoking and the altitude you live at, with the
   World Health Organization's 2024 tables.
 - **Keeps a history** if you want an account; reading a test needs none.
