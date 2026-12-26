@@ -204,6 +204,7 @@ curl -s http://localhost:8080/api/v1/assess -H 'Content-Type: application/json' 
 
 - Reading a test **stores nothing**, and request bodies never reach the logs.
 - Saved values are **encrypted at rest**; each account sees only its own, administrators included.
+- The optional **public demo** shows made-up tests and can save or delete nothing, because every visitor shares it.
 - Argon2id passwords, rotating refresh tokens in `HttpOnly` cookies, optional two-step sign-in (TOTP),
   recovery codes, scoped API keys, audit log.
 - Rate limits per address and per user, shared across replicas; 1 MB body cap; strict Content-Security-Policy.

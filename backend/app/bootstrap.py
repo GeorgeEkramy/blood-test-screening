@@ -5,18 +5,36 @@
 
 import logging
 import secrets
+from datetime import date, timedelta
 
 from sqlalchemy.exc import DBAPIError, IntegrityError
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
+
+from hemoscope_ml.assess import assess
+from hemoscope_ml.rules import Circumstances
 
 from .core.config import Settings, get_settings
-from .core.security import Argon2Hasher
-from .domain.entities import DEMO_USERNAME, Role
+from .core.security import Argon2Hasher, SecretBox
+from .domain.entities import DEMO_USERNAME, Report, Role, Severity
 from .domain.ports import PasswordHasher
 from .infrastructure.db import build_sessions, create_schema
-from .infrastructure.repositories import SqlUserRepository
+from .infrastructure.repositories import SqlReportRepository, SqlUserRepository
 
 logger = logging.getLogger(__name__)
+
+# Made-up visits, so that a demo visitor sees a history: days ago, haemoglobin, cell volume, red cells.
+EXAMPLES = ((250, 9.6, 68, 5.4), (190, 10.4, 71, 5.3), (100, 11.5, 77, 5.0), (7, 12.6, 82, 4.7))
+
+
+def add_examples(session: Session, box: SecretBox) -> None:
+    reports = SqlReportRepository(session, box, DEMO_USERNAME)
+    if reports.search(None, 0, 1).total:
+        return
+    for days, hgb, mcv, rbc in EXAMPLES:
+        values = {"hgb": hgb, "mcv": mcv, "rbc": rbc, "rdw": 15.5, "platelets": 290, "wbc": 6.4}
+        urgency = Severity(assess(values, 34, False, Circumstances(), None).urgency)
+        day = date.today() - timedelta(days=days)
+        reports.add(Report("Example", day, urgency, values, 34, False, False, DEMO_USERNAME))
 
 
 def run(settings: Settings, sessions: sessionmaker, hasher: PasswordHasher) -> None:
@@ -38,6 +56,7 @@ def run(settings: Settings, sessions: sessionmaker, hasher: PasswordHasher) -> N
 
         if settings.demo:  # nobody is told this password: visitors enter without one
             ensure(DEMO_USERNAME, secrets.token_urlsafe(32), Role.ANALYST)
+            add_examples(session, SecretBox(settings.jwt_secret.get_secret_value()))
         if len(password) >= 12:
             ensure(settings.admin_username, password, Role.ADMIN)
         elif not users.get_by_username(settings.admin_username):

@@ -124,6 +124,17 @@ def current_user(
 User = Annotated[Principal, Depends(current_user)]
 
 
+def require_own_account(user: User) -> None:
+    """Every demo visitor sees the same account: what one saved, the next would read."""
+    if user.username == DEMO_USERNAME:
+        raise PermissionDeniedError(
+            "The demo is shared, so nothing can be saved in it. Create your own account to keep your results."
+        )
+
+
+OwnAccount = Depends(require_own_account)
+
+
 def report_service(request: Request, session: DbSession, user: User) -> ReportService:
     # Health records belong to the person who typed them: nobody else reads them, administrators included.
     repository = SqlReportRepository(session, request.app.state.secrets, user.username)

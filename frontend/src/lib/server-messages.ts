@@ -9,6 +9,7 @@ export const SERVER_MESSAGES = [
   msg("Cholesterol"),
   msg("Body mass index"),
   msg("Choose a country from the list."),
+  msg("The demo is shared, so nothing can be saved in it. Create your own account to keep your results."),
   msg("Give your total cholesterol, or your height and weight."),
   msg("With diabetes the estimate needs your total cholesterol."),
   msg("An API key can only read blood tests. Sign in to do this."),
