@@ -14,6 +14,7 @@ def hosted(settings, tmp_path):
     (web / "assets").mkdir(parents=True)
     (web / "index.html").write_text('<div id="root"></div>')
     (web / "assets" / "app-1a2b.js").write_text("console.log(1)")
+    (web / "assets" / "worker-3c4d.mjs").write_text("export {}")
     (tmp_path / "secret.txt").write_text("not for visitors")
     public = settings.model_copy(update={"static_dir": str(web), "demo": True})
     with TestClient(create_app(public)) as client:
@@ -27,6 +28,8 @@ def test_pages_and_deep_links_come_with_the_page_policy(hosted):
         assert "script-src 'self'" in response.headers["Content-Security-Policy"]
         assert response.headers["Cache-Control"] == "no-cache"
     assert "immutable" in hosted.get("/assets/app-1a2b.js").headers["Cache-Control"]
+    worker = hosted.get("/assets/worker-3c4d.mjs")
+    assert worker.headers["Content-Type"].startswith("text/javascript")
 
 
 def test_what_is_missing_stays_missing(hosted):

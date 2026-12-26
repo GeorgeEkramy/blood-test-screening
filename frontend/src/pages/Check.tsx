@@ -10,6 +10,7 @@ import { unitName, usualRange, useTests } from "../lib/blood";
 import { AppError } from "../lib/errors";
 import { whole } from "../lib/format";
 import { readReport, toNumber } from "../lib/paste";
+import { pdfText } from "../lib/pdf";
 import type { Assessment, Sex, Test } from "../lib/types";
 import { TESTS, testName } from "../lib/words";
 import { msg, t } from "../i18n";
@@ -50,6 +51,7 @@ export default function Check() {
   const [note, setNote] = useState("");
   const [problem, setProblem] = useState<AppError | null>(null);
   const read = useMutation({ mutationFn: (body: Reading) => api.post<Assessment>("/assess", body) });
+  const pdf = useMutation({ mutationFn: pdfText });
 
   if (tests.error) return <ErrorNote error={tests.error} onRetry={() => void tests.refetch()} />;
   if (!tests.data) return <Loading />;
@@ -57,9 +59,9 @@ export default function Check() {
 
   const set = (key: string, change: Partial<Entry>) => setEntries((all) => ({ ...all, [key]: { ...{ value: "" }, ...all[key], ...change } }));
 
-  function paste() {
+  function paste(text: string) {
     const found: Record<string, Entry> = {};
-    for (const [key, { value, unit }] of Object.entries(readReport(pasted))) {
+    for (const [key, { value, unit }] of Object.entries(readReport(text))) {
       // A unit the app does not know would be read as the usual one, silently wrong: leave the result out.
       if (byKey[key] && (unit === null || byKey[key].units.includes(unit))) found[key] = { value: String(value), unit: unit ?? undefined };
     }
@@ -68,12 +70,26 @@ export default function Check() {
     setNote(count ? t("Read {count} results. Check each one against your report.", { count: whole(count) }) : t("No results were recognised. Type them below instead."));
   }
 
+  function choose(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    input.value = ""; // the same file can be chosen again
+    if (!file) return;
+    setNote("");
+    pdf.mutate(file, {
+      onSuccess: (text) => {
+        setPasted(text);
+        paste(text);
+      },
+    });
+  }
+
   function clear() {
     setEntries({});
     setPasted("");
     setNote("");
     setProblem(null);
     read.reset();
+    pdf.reset();
   }
 
   function submit(event: FormEvent) {
@@ -121,7 +137,21 @@ export default function Check() {
         }
       />
       <form onSubmit={submit} noValidate={false} className="space-y-4 print:hidden">
-        <Card title={t("Paste your report")} hint={t("Copy the text of your report, from a PDF or a message, and paste it here. It is read on this device and not sent anywhere.")}>
+        <Card title={t("Paste your report")} hint={t("Choose the PDF, or copy the text of your report and paste it here. It is read on this device and not sent anywhere.")}>
+          <label className="mb-3 block text-sm font-medium">
+            {t("PDF of your report")}
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              onChange={(event) => choose(event.target)}
+              className="mt-1 block min-h-11 w-full text-base file:me-3 file:min-h-11 file:cursor-pointer file:rounded-lg file:border file:border-line file:bg-raised file:px-4 file:font-medium file:text-ink sm:text-sm"
+            />
+          </label>
+          {pdf.error && (
+            <div className="mb-3">
+              <ErrorNote error={pdf.error} />
+            </div>
+          )}
           <label htmlFor="pasted" className="sr-only">
             {t("Text of your report")}
           </label>
@@ -135,7 +165,7 @@ export default function Check() {
             placeholder={"Haemoglobin 10.2 g/dL\nMCV 68 fL"}
           />
           <div className="mt-2 flex flex-wrap items-center gap-3">
-            <Button onClick={paste} disabled={!pasted.trim()}>
+            <Button onClick={() => paste(pasted)} disabled={!pasted.trim()} busy={pdf.isPending}>
               <ClipboardPaste aria-hidden className="size-4" /> {t("Read the numbers")}
             </Button>
             <p role="status" className="text-sm">

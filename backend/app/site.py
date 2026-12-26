@@ -1,7 +1,12 @@
 """The web app served by the API itself, for hosts that give a single container."""
 
+import mimetypes
+
 from starlette.exceptions import HTTPException
 from starlette.staticfiles import StaticFiles
+
+# The PDF reader's worker: a browser refuses a module of any other type, and not every system knows .mjs.
+mimetypes.add_type("text/javascript", ".mjs")
 
 
 class Site(StaticFiles):

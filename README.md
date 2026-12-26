@@ -57,7 +57,8 @@ flowchart LR
     out2 --> next
 ```
 
-- **Reads a pasted report** in the browser, with English and Arabic test names and either system of units.
+- **Reads a PDF or a pasted report** in the browser, with English and Arabic test names and either system of
+  units. The file never leaves the device.
 - **Says what a pattern can mean** and which test tells the possibilities apart (for small red cells: ferritin,
   then haemoglobin electrophoresis, because thalassaemia trait is common and iron would not help it).
 - **Estimates what nobody measured**, and says "cannot tell" when it cannot.
