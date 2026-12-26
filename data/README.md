@@ -38,3 +38,14 @@ Adults of 18 and over who were not pregnant and had a blood count.
 - **2021-2023 measured ferritin in women of 18-49 only**, so the iron screen is limited to them.
 
 Both are shown in [notebooks/01_data.ipynb](../notebooks/01_data.ipynb).
+
+## Heart risk numbers
+
+`ml/hemoscope_ml/heart_params.py` holds no patient data: it is the authors' recalibration of the WHO 2019
+equations to 21 regions (GBD 2017 rates), and which region each of 195 countries is in. Rebuild it from their
+table:
+
+```bash
+curl -LO https://raw.githubusercontent.com/skkceu/stata/main/whocvdrisk_t10_calparms_gbd_sens0.dta
+python -m hemoscope_ml.heart_data whocvdrisk_t10_calparms_gbd_sens0.dta
+```

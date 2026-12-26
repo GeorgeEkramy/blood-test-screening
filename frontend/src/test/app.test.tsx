@@ -154,3 +154,33 @@ describe("accounts", () => {
     expect(screen.getByText("Your account was deleted.")).toBeInTheDocument();
   });
 });
+
+describe("heart risk", () => {
+  it("sends what was typed and says the chance in plain words", async () => {
+    const answer = { risk: 0.22, measure: "cholesterol", without_smoking: 0.14, at_pressure_120: 0.17 };
+    const sent = server({ "/heart/countries": ["DE", "EG"], "/heart": answer }, false);
+    renderApp("/heart");
+    const user = userEvent.setup();
+    await user.selectOptions(await screen.findByLabelText("Country"), "DE");
+    await user.type(screen.getByLabelText("Age"), "60");
+    await user.type(screen.getByLabelText("Blood pressure, top number (mmHg)"), "١٥٠");
+    await user.type(screen.getByLabelText("Cholesterol, total"), "213");
+    await user.click(screen.getByLabelText("I smoke"));
+    await user.click(screen.getByRole("button", { name: "Work out my risk" }));
+
+    expect(await screen.findByRole("heading", { name: "Your result" })).toHaveFocus();
+    expect(screen.getByText("About 22 in 100 people like you will have a heart attack or stroke in the next 10 years.")).toBeVisible();
+    expect(screen.getByText("Very high")).toBeVisible();
+    expect(screen.getByText("Not smoking: 14 in 100")).toBeVisible();
+    expect(sent.find((s) => s.method === "POST" && s.url.endsWith("/heart"))!.body).toEqual({
+      country: "DE",
+      age: 60,
+      sex: "female",
+      pressure: 150,
+      smoker: true,
+      diabetes: false,
+      cholesterol: { value: 213, unit: "mg/dL" },
+    });
+    expect(await problems()).toEqual([]);
+  });
+});

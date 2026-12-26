@@ -49,6 +49,7 @@ The two are kept apart on purpose:
 ml/hemoscope_ml/    what the project knows
   analytes.py       the one list of tests: units, ranges, plausible limits, LOINC codes
   rules.py          the written reading
+  heart.py          WHO's 10-year heart and stroke risk; heart_params.py is written by heart_data.py
   features.py       the inputs, identical in training and serving
   train.py          cross-validation, calibration, thresholds, measuring on a later round
   predict.py        serving the screens

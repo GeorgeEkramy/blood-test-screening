@@ -111,6 +111,13 @@ So an *unlikely* for liver scarring in a younger person means little.
 - **Automation risk:** a person may read *unlikely* as "healthy". The app says it is not, and shows the chance
   next to the word.
 
+## Heart risk: not a model of this project
+
+The 10-year heart attack and stroke risk is the World Health Organization's published equations (Kaptoge et al.,
+2019), recalibrated by their authors to 21 regions with 2017 rates. This project checks that it computes them
+as printed (2,100 of 2,100 chart cells for one region); it has not validated how well they predict for any
+person or population. Rates have moved since 2017, and regions hide differences between their countries.
+
 ## Reproduce
 
 ```bash

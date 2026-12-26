@@ -1,7 +1,8 @@
 /** The front page: type or paste a blood test, get what it shows and what to test next. No account needed. */
 import { useMutation } from "@tanstack/react-query";
-import { ClipboardPaste, Eraser, FlaskConical } from "lucide-react";
+import { ClipboardPaste, Eraser, FlaskConical, HeartPulse } from "lucide-react";
 import { type FormEvent, useState } from "react";
+import { Link } from "react-router";
 import { Results } from "../components/Results";
 import { SaveReport } from "../components/SaveReport";
 import { Button, Card, cx, ErrorNote, Field, Loading, PageHeader, Select } from "../components/ui";
@@ -14,6 +15,7 @@ import { pdfText } from "../lib/pdf";
 import type { Assessment, Sex, Test } from "../lib/types";
 import { TESTS, testName } from "../lib/words";
 import { msg, t } from "../i18n";
+import type { HeartStart } from "./Heart";
 
 export interface Reading {
   age: number;
@@ -119,6 +121,16 @@ export default function Check() {
       values,
     });
   }
+
+  const heartStart = (reading: Reading): HeartStart => ({
+    age: String(reading.age),
+    sex: reading.sex,
+    smoker: reading.cigarettes > 0,
+    cholesterol: entries.cholesterol?.value,
+    unit: entries.cholesterol?.unit,
+    height,
+    weight,
+  });
 
   return (
     <>
@@ -240,6 +252,13 @@ export default function Check() {
       {read.data && read.variables && (
         <div className="mt-6 space-y-4">
           <Results assessment={read.data} tests={byKey} sex={read.variables.sex} pregnant={read.variables.pregnant} />
+          {read.variables.age >= 40 && read.variables.age <= 80 && !read.variables.pregnant && (
+            <Card title={t("Also from these numbers")} className="print:hidden">
+              <Link to="/heart" state={heartStart(read.variables)} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand px-4 text-sm font-medium hover:bg-raised">
+                <HeartPulse aria-hidden className="size-4 text-brand" /> {t("See your 10-year heart risk")}
+              </Link>
+            </Card>
+          )}
           <SaveReport reading={read.variables} />
         </div>
       )}

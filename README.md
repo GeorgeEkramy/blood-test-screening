@@ -21,6 +21,7 @@
 - [Who it is for](#who-it-is-for)
 - [What it does](#what-it-does)
 - [How good is it](#how-good-is-it)
+- [Heart risk](#heart-risk)
 - [The data](#the-data)
 - [Run it](#run-it)
 - [API](#api)
@@ -70,6 +71,7 @@ flowchart LR
 - **Keeps a history** if you want an account; reading a test needs none.
 - **Says whether a change is real**: two results are compared against how much that test moves on its own in
   one healthy person (the reference change value).
+- **Estimates 10-year heart and stroke risk** for ages 40 to 80, for any of 195 countries.
 
 ## How good is it
 
@@ -110,6 +112,20 @@ Honest reading of these:
 - B12 cannot be seen in these results, so the app does not pretend to.
 
 Full detail: [model card](docs/model-card.md) · [notebooks](notebooks/).
+
+## Heart risk
+
+The chance of a heart attack or stroke in the next 10 years, with the
+[World Health Organization's 2019 equations](https://doi.org/10.1016/S2214-109X(19)30318-3): age, sex, blood
+pressure, smoking, and either total cholesterol and diabetes, or body mass index. They are not a model of this
+project. The country chooses which of WHO's 21 regions' rates apply.
+
+**Checked against WHO's printed charts:** all 2,100 cells of the two charts for North Africa and the Middle
+East (with and without cholesterol) come out exactly as printed.
+
+It applies to people who have not already had a heart attack or stroke.
+
+![A 10-year heart risk shown as 24 people out of 100](docs/screenshots/heart.png)
 
 ## The data
 
@@ -164,6 +180,8 @@ python -m hemoscope_ml.figures --data data/raw/nhanes
 | `POST /api/v1/assess` | none | Read a blood test. Nothing is stored |
 | `GET /api/v1/reference` | none | Tests, units, usual ranges, LOINC codes |
 | `GET /api/v1/model` | none | Measured results of every screen |
+| `POST /api/v1/heart` | none | 10-year heart and stroke risk. Nothing is stored |
+| `GET /api/v1/heart/countries` | none | Countries it has figures for |
 | `POST /api/v1/fhir/assess` | session or API key | FHIR R4 Bundle in, RiskAssessment and DetectedIssue out |
 | `/api/v1/reports` | session | Save, list, export (CSV), delete |
 
@@ -208,8 +226,9 @@ English, العربية, Deutsch, Español, Français, हिन्दी, Itali
 layout for Arabic. Audited in CI against the WCAG 2.2 A, AA and AAA rules that a machine can check, down to a
 320 px screen, in light and dark themes. That does not replace testing with a screen reader by a person.
 
-There is no country setting: what differs between countries here is the **unit** on the report, and each
-result has its own unit selector.
+Reading a blood test has no country setting: what differs between countries there is the **unit** on the report,
+and each result has its own unit selector. The heart risk estimate does depend on where a person lives, so it
+asks, and lists every country the World Health Organization's equations cover.
 
 ## Tests
 

@@ -3,6 +3,14 @@ import { msg } from "../i18n";
 
 export const SERVER_MESSAGES = [
   msg("Age"),
+  msg("Country"),
+  msg("Blood pressure (top number)"),
+  msg("Diabetes"),
+  msg("Cholesterol"),
+  msg("Body mass index"),
+  msg("Choose a country from the list."),
+  msg("Give your total cholesterol, or your height and weight."),
+  msg("With diabetes the estimate needs your total cholesterol."),
   msg("An API key can only read blood tests. Sign in to do this."),
   msg("An Observation could not be read. It needs a LOINC code and a number with its unit."),
   msg("An administrator account cannot be deleted here."),

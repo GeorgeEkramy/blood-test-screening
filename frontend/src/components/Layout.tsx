@@ -1,4 +1,4 @@
-import { ChartColumn, FlaskConical, History, LogIn, LogOut, Menu, Microscope, Users } from "lucide-react";
+import { ChartColumn, FlaskConical, HeartPulse, History, LogIn, LogOut, Menu, Microscope, Users } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { seesAdmin, useAuth } from "../lib/auth";
@@ -17,6 +17,7 @@ const OTHER_TITLES: Record<string, string> = {
 
 const PAGES = [
   { to: "/", label: msg("Read a blood test"), icon: FlaskConical },
+  { to: "/heart", label: msg("Heart risk"), icon: HeartPulse },
   { to: "/history", label: msg("My results"), icon: History },
   { to: "/about", label: msg("How good is it"), icon: ChartColumn },
   { to: "/admin", label: msg("Admin"), icon: Users, adminOnly: true },
@@ -69,7 +70,7 @@ export function Layout() {
             <LanguagePicker className="w-full" />
           </div>
           <nav aria-label={t("Main")} className="px-2 pb-2 lg:flex-1">
-            <ul className="grid grid-cols-2 gap-1 md:grid-cols-4 lg:flex lg:flex-col">
+            <ul className="grid grid-cols-2 gap-1 md:grid-cols-3 lg:flex lg:flex-col">
               {pages.map(({ to, label, icon: Icon }) => (
                 <li key={to}>
                   <NavLink
