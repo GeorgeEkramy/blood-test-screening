@@ -1,12 +1,14 @@
 /** What one blood test says: what to ask for next, what the numbers show, and what may be hiding. */
-import { ArrowDown, ArrowUp, Info, Printer, ShieldAlert, Stethoscope } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { ArrowDown, ArrowUp, CalendarPlus, Info, Printer, ShieldAlert, Stethoscope } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { saveFile } from "../lib/api";
 import { usualRange } from "../lib/blood";
+import { reminder } from "../lib/calendar";
 import { chance, decimal, listOf } from "../lib/format";
 import type { Assessment, Band, Finding, Flag, Screen, Sex, Test, Urgency } from "../lib/types";
 import { BANDS, CAUSES, FINDINGS, SCREENS, testName, URGENCY } from "../lib/words";
 import { msg, t } from "../i18n";
-import { Badge, Bar, Button, Card, Table } from "./ui";
+import { Badge, Bar, Button, Card, Select, Table } from "./ui";
 
 export const URGENCY_TONE = { high: "danger", watch: "warn", ok: "ok" } as const;
 export const UrgencyBadge = ({ urgency }: { urgency: Urgency }) => <Badge tone={URGENCY_TONE[urgency]}>{t(URGENCY[urgency])}</Badge>;
@@ -30,6 +32,33 @@ interface Props {
   tests: Record<string, Test>;
   sex: Sex;
   pregnant: boolean;
+}
+
+const LATER = [
+  { months: 1, label: msg("In 1 month") },
+  { months: 3, label: msg("In 3 months") },
+  { months: 6, label: msg("In 6 months") },
+  { months: 12, label: msg("In 1 year") },
+];
+
+/** A calendar file, so that the repeat test is not forgotten. It is made on this device. */
+function Reminder({ tests }: { tests: string[] }) {
+  const [months, setMonths] = useState(3);
+  const title = tests.length ? t("Blood test: {tests}", { tests: listOf(tests.map(testName)) }) : t("Repeat blood test");
+  return (
+    <div className="flex flex-wrap items-end gap-3">
+      <Select label={t("Remind me to test again")} value={months} onChange={(e) => setMonths(Number(e.target.value))}>
+        {LATER.map((later) => (
+          <option key={later.months} value={later.months}>
+            {t(later.label)}
+          </option>
+        ))}
+      </Select>
+      <Button onClick={() => saveFile(new Blob([reminder(title, months)], { type: "text/calendar" }), "blood-test.ics")}>
+        <CalendarPlus aria-hidden className="size-4" /> {t("Add to my calendar")}
+      </Button>
+    </div>
+  );
 }
 
 export function Results({ assessment, tests, sex, pregnant }: Props) {
@@ -68,9 +97,12 @@ export function Results({ assessment, tests, sex, pregnant }: Props) {
           <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
           {t("This is not a diagnosis. Only a doctor, who knows you, can say what is wrong. If you feel very unwell, get help now.")}
         </p>
-        <Button className="mt-3 print:hidden" onClick={() => window.print()}>
-          <Printer aria-hidden className="size-4" /> {t("Print for your doctor")}
-        </Button>
+        <div className="mt-3 flex flex-wrap items-end gap-3 print:hidden">
+          <Button onClick={() => window.print()}>
+            <Printer aria-hidden className="size-4" /> {t("Print for your doctor")}
+          </Button>
+          <Reminder tests={next_tests} />
+        </div>
       </Card>
 
       {findings.length > 0 && (
