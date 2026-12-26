@@ -6,8 +6,8 @@ from hemoscope_ml import rules
 from hemoscope_ml.analytes import ANALYTES, convert
 
 
-def codes(values, age=40, male=False, pregnant=False):
-    return {f.code: f for f in rules.findings(values, age, male, pregnant)}
+def codes(values, age=40, male=False, **circumstances):
+    return {f.code: f for f in rules.findings(values, age, male, rules.Circumstances(**circumstances))}
 
 
 @pytest.mark.parametrize(
@@ -29,6 +29,29 @@ def test_the_limit_for_anaemia_follows_sex_and_pregnancy():
     assert "anaemia" in codes({"hgb": 12.5}, male=True)
     assert "anaemia" not in codes({"hgb": 12.5})
     assert "anaemia" not in codes({"hgb": 11.2}, pregnant=True)
+
+
+@pytest.mark.parametrize(
+    "circumstances, limit",
+    [
+        ({}, 12.0),
+        ({"pregnant": True}, 11.0),
+        ({"pregnant": True, "trimester": 2}, 10.5),
+        ({"cigarettes": 5}, 12.3),
+        ({"cigarettes": 15}, 12.5),
+        ({"cigarettes": 20}, 12.6),
+        ({"elevation": 499}, 12.0),
+        ({"elevation": 2000}, 13.4),
+        ({"elevation": 6000, "cigarettes": 10}, 15.8),
+    ],
+)
+def test_the_anaemia_limit_of_a_woman_follows_the_who_tables(circumstances, limit):
+    assert rules.limits("hgb", False, rules.Circumstances(**circumstances))[0] == limit
+
+
+def test_a_smoker_high_up_can_be_anaemic_at_a_usual_value():
+    assert "anaemia" in codes({"hgb": 12.8}, cigarettes=20, elevation=1500)
+    assert "haemoglobin_high" not in codes({"hgb": 16}, elevation=2000)
 
 
 def test_iron_stores_settle_small_cells():

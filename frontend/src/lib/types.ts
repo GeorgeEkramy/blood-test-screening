@@ -70,6 +70,8 @@ export interface Assessment {
   screens: Screen[];
   computed: Record<string, number>;
   next_tests: string[];
+  /** The anaemia limit used, only when pregnancy, smoking or altitude moved it. */
+  haemoglobin_limit: number | null;
 }
 
 export interface Report {

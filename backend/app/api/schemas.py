@@ -5,6 +5,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
+from hemoscope_ml.rules import Circumstances
+
 from ..domain.entities import Role, Severity
 
 
@@ -138,7 +140,14 @@ class AssessRequest(Strict):
     age: int = Field(ge=18, le=120)
     sex: Literal["male", "female"]
     pregnant: bool = False
+    trimester: Literal[1, 2, 3] | None = None
+    cigarettes: int = Field(0, ge=0, le=100)  # a day
+    elevation: int = Field(0, ge=0, le=6000)  # metres above sea level
     values: dict[AnalyteKey, Measurement] = Field(min_length=1, max_length=60)
+
+    def circumstances(self) -> Circumstances:
+        pregnant = self.pregnant and self.sex == "female"
+        return Circumstances(pregnant, self.trimester if pregnant else None, self.cigarettes, self.elevation)
 
 
 class ReportRequest(AssessRequest):
@@ -189,6 +198,7 @@ class AssessmentView(BaseModel):
     screens: list[ScreenView]
     computed: dict[str, float]
     next_tests: list[str]
+    haemoglobin_limit: float | None
 
 
 class ReportSummary(BaseModel):
@@ -201,6 +211,9 @@ class ReportSummary(BaseModel):
     age: int
     male: bool
     pregnant: bool
+    trimester: int | None
+    cigarettes: int
+    elevation: int
     created_at: datetime
 
 

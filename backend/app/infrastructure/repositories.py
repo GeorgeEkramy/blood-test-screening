@@ -227,6 +227,9 @@ class SqlReportRepository:
             age=kept["age"],
             male=kept["male"],
             pregnant=kept["pregnant"],
+            trimester=kept.get("trimester"),
+            cigarettes=kept.get("cigarettes", 0),
+            elevation=kept.get("elevation", 0),
             created_by=row.created_by,
             id=row.id,
             created_at=_utc(row.created_at),
@@ -236,7 +239,8 @@ class SqlReportRepository:
         return query.where(ReportRow.created_by == self._owner)
 
     def add(self, report):
-        kept = {"values": report.values, "age": report.age, "male": report.male, "pregnant": report.pregnant}
+        fields = ("values", "age", "male", "pregnant", "trimester", "cigarettes", "elevation")
+        kept = {name: getattr(report, name) for name in fields}
         row = ReportRow(
             created_by=self._owner,
             person=report.person,

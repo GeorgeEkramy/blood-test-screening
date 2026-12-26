@@ -18,6 +18,9 @@ export interface Reading {
   age: number;
   sex: Sex;
   pregnant: boolean;
+  trimester?: number;
+  cigarettes: number;
+  elevation: number;
   values: Record<string, { value: number; unit?: string }>;
 }
 
@@ -37,6 +40,9 @@ export default function Check() {
   const [age, setAge] = useState("");
   const [sex, setSex] = useState<Sex>("female");
   const [pregnant, setPregnant] = useState(false);
+  const [trimester, setTrimester] = useState("");
+  const [cigarettes, setCigarettes] = useState("0");
+  const [elevation, setElevation] = useState("");
   const [height, setHeight] = useState("");
   const [weight, setWeight] = useState("");
   const [entries, setEntries] = useState<Record<string, Entry>>({});
@@ -84,7 +90,18 @@ export default function Check() {
     const bmi = toNumber(weight) / (metres * metres);
     if (bmi >= 8 && bmi <= 130) values.bmi = { value: Math.round(bmi * 10) / 10 };
     if (!Object.keys(values).some((key) => key !== "bmi")) return setProblem(new AppError(msg("Enter at least one result.")));
-    read.mutate({ age: Number(age), sex, pregnant: sex === "female" && pregnant, values });
+    const metresUp = elevation.trim() ? toNumber(elevation) : 0;
+    if (!Number.isFinite(metresUp)) return setProblem(new AppError(msg("{field} must be a number."), { field: msg("Altitude of your home in metres (optional)") }));
+    const expecting = sex === "female" && pregnant;
+    read.mutate({
+      age: Number(age),
+      sex,
+      pregnant: expecting,
+      trimester: expecting && trimester ? Number(trimester) : undefined,
+      cigarettes: Number(cigarettes),
+      elevation: Math.round(metresUp),
+      values,
+    });
   }
 
   return (
@@ -136,12 +153,33 @@ export default function Check() {
             </Select>
             <Field label={t("Height in cm (optional)")} inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} />
             <Field label={t("Weight in kg (optional)")} inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} />
+            <Select label={t("Smoking")} value={cigarettes} onChange={(e) => setCigarettes(e.target.value)}>
+              <option value="0">{t("I do not smoke")}</option>
+              <option value="1">{t("Fewer than 10 cigarettes a day")}</option>
+              <option value="10">{t("10 to 19 cigarettes a day")}</option>
+              <option value="20">{t("20 cigarettes a day or more")}</option>
+            </Select>
+            <Field
+              label={t("Altitude of your home in metres (optional)")}
+              inputMode="numeric"
+              value={elevation}
+              onChange={(e) => setElevation(e.target.value)}
+              hint={t("Leave empty if you live below 500 metres")}
+            />
           </div>
           {sex === "female" && (
             <label className="mt-2 flex min-h-11 items-center gap-2 text-sm">
               <input type="checkbox" className="size-5 shrink-0" checked={pregnant} onChange={(e) => setPregnant(e.target.checked)} />
               {t("Pregnant now")}
             </label>
+          )}
+          {sex === "female" && pregnant && (
+            <Select label={t("Months of pregnancy")} value={trimester} onChange={(e) => setTrimester(e.target.value)}>
+              <option value="">{t("Not sure")}</option>
+              <option value="1">{t("First 3 months")}</option>
+              <option value="2">{t("Months 4 to 6")}</option>
+              <option value="3">{t("Months 7 to 9")}</option>
+            </Select>
           )}
         </Card>
 
