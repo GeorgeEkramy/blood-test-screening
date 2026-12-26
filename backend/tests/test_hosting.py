@@ -3,8 +3,12 @@
 import pytest
 from conftest import CSRF
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 
+from app.bootstrap import EXAMPLES
 from app.core.config import Settings
+from app.domain.entities import Page
+from app.infrastructure.repositories import SqlReportRepository, SqlUserRepository
 from app.main import create_app
 
 
@@ -90,3 +94,16 @@ def test_a_hosted_database_address_works_as_given(scheme):
     given = f"{scheme}://user:pass@host.example/db?sslmode=require"
     url = Settings(_env_file=None, database_url=given).database_url
     assert url == "postgresql+psycopg://user:pass@host.example/db?sslmode=require"
+
+
+def test_two_instances_starting_at_once_fill_the_demo_history_once(settings, monkeypatch):
+    # each instance looks before the other has written anything: no account and no reports yet
+    monkeypatch.setattr(SqlUserRepository, "get_by_username", lambda self, name: None)
+    monkeypatch.setattr(SqlReportRepository, "search", lambda self, profile, offset, limit: Page([], 0))
+    demo = settings.model_copy(update={"demo": True})
+    with (
+        TestClient(create_app(demo)),
+        TestClient(create_app(demo)) as second,
+        second.app.state.sessions() as session,
+    ):
+        assert session.scalar(text("select count(*) from reports")) == len(EXAMPLES)

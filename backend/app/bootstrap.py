@@ -46,16 +46,21 @@ def run(settings: Settings, sessions: sessionmaker, hasher: PasswordHasher) -> N
     with sessions() as session:
         users = SqlUserRepository(session)
 
-        def ensure(username: str, secret: str, role: Role) -> None:
+        def ensure(username: str, secret: str, role: Role) -> bool:
+            """True only for the one caller that created the account."""
             if users.get_by_username(username):
-                return
+                return False
             try:
                 users.add(username, hasher.hash(secret), role)
             except IntegrityError:
                 session.rollback()
+                return False
+            return True
 
-        if settings.demo:  # nobody is told this password: visitors enter without one
-            ensure(DEMO_USERNAME, secrets.token_urlsafe(32), Role.ANALYST)
+        # Nobody is told the demo password: visitors enter without one. Several instances can start at once on
+        # an empty database; the unique username lets exactly one create the account, and only it fills it.
+        # ponytail: a start that dies half-way leaves a short history; delete the demo account to refill it.
+        if settings.demo and ensure(DEMO_USERNAME, secrets.token_urlsafe(32), Role.ANALYST):
             add_examples(session, SecretBox(settings.jwt_secret.get_secret_value()))
         if len(password) >= 12:
             ensure(settings.admin_username, password, Role.ADMIN)
