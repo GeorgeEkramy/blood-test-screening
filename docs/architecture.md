@@ -14,7 +14,7 @@ flowchart LR
     train[training job] -->|sealed model files| screens
 ```
 
-A pasted report is read **in the browser**. Only the numbers the person has seen and kept are sent.
+A PDF or pasted report is read **in the browser**. Only the numbers the person has seen and kept are sent.
 
 ## One reading, two kinds of answer
 
