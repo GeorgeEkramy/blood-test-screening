@@ -1,0 +1,2082 @@
+{
+ "min_chemistry": 6,
+ "targets": {
+  "iron": {
+   "test": "ferritin",
+   "definition": {
+    "below": 15
+   },
+   "only": {
+    "sex": "female",
+    "max_age": 49
+   },
+   "trained_on": {
+    "people": 9011,
+    "cases": 1519,
+    "rounds": [
+     "2003-2004",
+     "2005-2006",
+     "2007-2008",
+     "2009-2010",
+     "2015-2016",
+     "2017-2020"
+    ]
+   },
+   "tested_on": {
+    "people": 1298,
+    "cases": 175,
+    "rounds": [
+     "2021-2023"
+    ]
+   },
+   "usual": 0.1348,
+   "baseline": {
+    "rule": "test only when anaemic",
+    "flagged": 0.1502,
+    "sensitivity": 0.5886,
+    "specificity": 0.9181,
+    "ppv": 0.5282
+   },
+   "variants": {
+    "count": {
+     "needs": [
+      "hgb",
+      "mcv"
+     ],
+     "calibration": [
+      0.9864849022334936,
+      -0.01757608547824103
+     ],
+     "low": 0.06549,
+     "high": 0.41448,
+     "rounds": 525,
+     "params": {
+      "num_leaves": 7,
+      "min_data_in_leaf": 200
+     },
+     "metrics": {
+      "cv_auc": 0.873,
+      "auc": 0.902,
+      "auc_interval": [
+       0.873,
+       0.926
+      ],
+      "average_precision": 0.685,
+      "at_low": {
+       "flagged": 0.6341,
+       "sensitivity": 0.9714,
+       "specificity": 0.4185,
+       "ppv": 0.2066
+      },
+      "at_high": {
+       "flagged": 0.1703,
+       "sensitivity": 0.6971,
+       "specificity": 0.9118,
+       "ppv": 0.552
+      },
+      "calibration": [
+       {
+        "said": 0.0195,
+        "happened": 0.0061,
+        "people": 163
+       },
+       {
+        "said": 0.0366,
+        "happened": 0.0245,
+        "people": 163
+       },
+       {
+        "said": 0.0556,
+        "happened": 0.0,
+        "people": 162
+       },
+       {
+        "said": 0.0823,
+        "happened": 0.0247,
+        "people": 162
+       },
+       {
+        "said": 0.1237,
+        "happened": 0.0617,
+        "people": 162
+       },
+       {
+        "said": 0.2009,
+        "happened": 0.0926,
+        "people": 162
+       },
+       {
+        "said": 0.3843,
+        "happened": 0.216,
+        "people": 162
+       },
+       {
+        "said": 0.7717,
+        "happened": 0.6543,
+        "people": 162
+       }
+      ],
+      "decision_curve": [
+       {
+        "level": 0.02,
+        "model": 0.1185,
+        "test_everyone": 0.1172
+       },
+       {
+        "level": 0.05,
+        "model": 0.1,
+        "test_everyone": 0.0893
+       },
+       {
+        "level": 0.1,
+        "model": 0.0871,
+        "test_everyone": 0.0387
+       },
+       {
+        "level": 0.15,
+        "model": 0.0747,
+        "test_everyone": -0.0179
+       },
+       {
+        "level": 0.2,
+        "model": 0.0676,
+        "test_everyone": -0.0815
+       },
+       {
+        "level": 0.3,
+        "model": 0.0525,
+        "test_everyone": -0.236
+       },
+       {
+        "level": 0.4,
+        "model": 0.0447,
+        "test_everyone": -0.442
+       },
+       {
+        "level": 0.5,
+        "model": 0.037,
+        "test_everyone": -0.7304
+       }
+      ],
+      "groups": [
+       {
+        "group": "women",
+        "people": 1298,
+        "cases": 175,
+        "auc": 0.902,
+        "sensitivity_at_low": 0.971
+       },
+       {
+        "group": "age 18-39",
+        "people": 874,
+        "cases": 116,
+        "auc": 0.894,
+        "sensitivity_at_low": 0.957
+       },
+       {
+        "group": "age 40-59",
+        "people": 424,
+        "cases": 59,
+        "auc": 0.912,
+        "sensitivity_at_low": 1.0
+       },
+       {
+        "group": "Mexican American",
+        "people": 131,
+        "cases": 26,
+        "auc": 0.909,
+        "sensitivity_at_low": 0.962
+       },
+       {
+        "group": "other Hispanic",
+        "people": 169,
+        "cases": 30,
+        "auc": 0.881,
+        "sensitivity_at_low": 1.0
+       },
+       {
+        "group": "White",
+        "people": 634,
+        "cases": 62,
+        "auc": 0.91,
+        "sensitivity_at_low": 0.968
+       },
+       {
+        "group": "Black",
+        "people": 185,
+        "cases": 32,
+        "auc": 0.905,
+        "sensitivity_at_low": 0.969
+       },
+       {
+        "group": "other, including Asian",
+        "people": 179,
+        "cases": 25,
+        "auc": 0.91,
+        "sensitivity_at_low": 0.96
+       }
+      ],
+      "at_rule_workload": {
+       "flagged": 0.1502,
+       "sensitivity": 0.6629,
+       "specificity": 0.9297,
+       "ppv": 0.5949
+      }
+     }
+    },
+    "full": {
+     "needs": [
+      "hgb",
+      "mcv"
+     ],
+     "calibration": [
+      1.020582184890129,
+      0.03157758584930756
+     ],
+     "low": 0.07139,
+     "high": 0.37607,
+     "rounds": 630,
+     "params": {
+      "num_leaves": 7,
+      "min_data_in_leaf": 200
+     },
+     "metrics": {
+      "cv_auc": 0.897,
+      "auc": 0.92,
+      "auc_interval": [
+       0.896,
+       0.941
+      ],
+      "average_precision": 0.73,
+      "at_low": {
+       "flagged": 0.453,
+       "sensitivity": 0.9429,
+       "specificity": 0.6233,
+       "ppv": 0.2806
+      },
+      "at_high": {
+       "flagged": 0.1479,
+       "sensitivity": 0.6914,
+       "specificity": 0.9368,
+       "ppv": 0.6302
+      },
+      "calibration": [
+       {
+        "said": 0.0107,
+        "happened": 0.0,
+        "people": 163
+       },
+       {
+        "said": 0.0216,
+        "happened": 0.0123,
+        "people": 163
+       },
+       {
+        "said": 0.0328,
+        "happened": 0.0062,
+        "people": 162
+       },
+       {
+        "said": 0.049,
+        "happened": 0.0309,
+        "people": 162
+       },
+       {
+        "said": 0.0763,
+        "happened": 0.0494,
+        "people": 162
+       },
+       {
+        "said": 0.1287,
+        "happened": 0.0864,
+        "people": 162
+       },
+       {
+        "said": 0.2863,
+        "happened": 0.179,
+        "people": 162
+       },
+       {
+        "said": 0.7706,
+        "happened": 0.716,
+        "people": 162
+       }
+      ],
+      "decision_curve": [
+       {
+        "level": 0.02,
+        "model": 0.1206,
+        "test_everyone": 0.1172
+       },
+       {
+        "level": 0.05,
+        "model": 0.1085,
+        "test_everyone": 0.0893
+       },
+       {
+        "level": 0.1,
+        "model": 0.0947,
+        "test_everyone": 0.0387
+       },
+       {
+        "level": 0.15,
+        "model": 0.0891,
+        "test_everyone": -0.0179
+       },
+       {
+        "level": 0.2,
+        "model": 0.0795,
+        "test_everyone": -0.0815
+       },
+       {
+        "level": 0.3,
+        "model": 0.0685,
+        "test_everyone": -0.236
+       },
+       {
+        "level": 0.4,
+        "model": 0.0614,
+        "test_everyone": -0.442
+       },
+       {
+        "level": 0.5,
+        "model": 0.0539,
+        "test_everyone": -0.7304
+       }
+      ],
+      "groups": [
+       {
+        "group": "women",
+        "people": 1298,
+        "cases": 175,
+        "auc": 0.92,
+        "sensitivity_at_low": 0.943
+       },
+       {
+        "group": "age 18-39",
+        "people": 874,
+        "cases": 116,
+        "auc": 0.919,
+        "sensitivity_at_low": 0.94
+       },
+       {
+        "group": "age 40-59",
+        "people": 424,
+        "cases": 59,
+        "auc": 0.92,
+        "sensitivity_at_low": 0.949
+       },
+       {
+        "group": "Mexican American",
+        "people": 131,
+        "cases": 26,
+        "auc": 0.921,
+        "sensitivity_at_low": 0.962
+       },
+       {
+        "group": "other Hispanic",
+        "people": 169,
+        "cases": 30,
+        "auc": 0.903,
+        "sensitivity_at_low": 0.967
+       },
+       {
+        "group": "White",
+        "people": 634,
+        "cases": 62,
+        "auc": 0.927,
+        "sensitivity_at_low": 0.919
+       },
+       {
+        "group": "Black",
+        "people": 185,
+        "cases": 32,
+        "auc": 0.894,
+        "sensitivity_at_low": 0.969
+       },
+       {
+        "group": "other, including Asian",
+        "people": 179,
+        "cases": 25,
+        "auc": 0.937,
+        "sensitivity_at_low": 0.92
+       }
+      ],
+      "at_rule_workload": {
+       "flagged": 0.1502,
+       "sensitivity": 0.6971,
+       "specificity": 0.935,
+       "ppv": 0.6256
+      }
+     }
+    }
+   },
+   "rejected": {}
+  },
+  "vitamin_d": {
+   "test": "vitamin_d",
+   "definition": {
+    "below": 12
+   },
+   "only": {},
+   "trained_on": {
+    "people": 21293,
+    "cases": 1772,
+    "rounds": [
+     "2011-2012",
+     "2013-2014",
+     "2015-2016",
+     "2017-2018"
+    ]
+   },
+   "tested_on": {
+    "people": 5765,
+    "cases": 319,
+    "rounds": [
+     "2021-2023"
+    ]
+   },
+   "usual": 0.0553,
+   "baseline": {
+    "rule": "bmi alone",
+    "auc": 0.568
+   },
+   "variants": {
+    "full": {
+     "needs": [
+      "hgb"
+     ],
+     "calibration": [
+      0.9803072225072162,
+      -0.031278281548385495
+     ],
+     "low": 0.0448,
+     "high": 0.20658,
+     "rounds": 594,
+     "params": {
+      "num_leaves": 7,
+      "min_data_in_leaf": 200
+     },
+     "metrics": {
+      "cv_auc": 0.74,
+      "auc": 0.785,
+      "auc_interval": [
+       0.759,
+       0.809
+      ],
+      "average_precision": 0.218,
+      "at_low": {
+       "flagged": 0.5929,
+       "sensitivity": 0.9279,
+       "specificity": 0.4267,
+       "ppv": 0.0866
+      },
+      "at_high": {
+       "flagged": 0.0683,
+       "sensitivity": 0.3009,
+       "specificity": 0.9453,
+       "ppv": 0.2437
+      },
+      "calibration": [
+       {
+        "said": 0.0161,
+        "happened": 0.0014,
+        "people": 721
+       },
+       {
+        "said": 0.0263,
+        "happened": 0.0111,
+        "people": 721
+       },
+       {
+        "said": 0.0364,
+        "happened": 0.0166,
+        "people": 721
+       },
+       {
+        "said": 0.0479,
+        "happened": 0.0264,
+        "people": 721
+       },
+       {
+        "said": 0.0631,
+        "happened": 0.0472,
+        "people": 721
+       },
+       {
+        "said": 0.0859,
+        "happened": 0.0639,
+        "people": 720
+       },
+       {
+        "said": 0.1233,
+        "happened": 0.0972,
+        "people": 720
+       },
+       {
+        "said": 0.2505,
+        "happened": 0.1792,
+        "people": 720
+       }
+      ],
+      "decision_curve": [
+       {
+        "level": 0.02,
+        "model": 0.0381,
+        "test_everyone": 0.0361
+       },
+       {
+        "level": 0.05,
+        "model": 0.0236,
+        "test_everyone": 0.0056
+       },
+       {
+        "level": 0.1,
+        "model": 0.0105,
+        "test_everyone": -0.0496
+       },
+       {
+        "level": 0.15,
+        "model": 0.0038,
+        "test_everyone": -0.1114
+       },
+       {
+        "level": 0.2,
+        "model": 0.0033,
+        "test_everyone": -0.1808
+       },
+       {
+        "level": 0.3,
+        "model": 0.0021,
+        "test_everyone": -0.3495
+       },
+       {
+        "level": 0.4,
+        "model": 0.0019,
+        "test_everyone": -0.5744
+       },
+       {
+        "level": 0.5,
+        "model": -0.0003,
+        "test_everyone": -0.8893
+       }
+      ],
+      "groups": [
+       {
+        "group": "women",
+        "people": 3134,
+        "cases": 157,
+        "auc": 0.809,
+        "sensitivity_at_low": 0.949
+       },
+       {
+        "group": "men",
+        "people": 2631,
+        "cases": 162,
+        "auc": 0.774,
+        "sensitivity_at_low": 0.907
+       },
+       {
+        "group": "age 18-39",
+        "people": 1595,
+        "cases": 165,
+        "auc": 0.733,
+        "sensitivity_at_low": 0.994
+       },
+       {
+        "group": "age 40-59",
+        "people": 1619,
+        "cases": 103,
+        "auc": 0.717,
+        "sensitivity_at_low": 0.893
+       },
+       {
+        "group": "age 60+",
+        "people": 2551,
+        "cases": 51,
+        "auc": 0.778,
+        "sensitivity_at_low": 0.784
+       },
+       {
+        "group": "Mexican American",
+        "people": 414,
+        "cases": 43,
+        "auc": 0.732,
+        "sensitivity_at_low": 0.977
+       },
+       {
+        "group": "other Hispanic",
+        "people": 597,
+        "cases": 29,
+        "auc": 0.724,
+        "sensitivity_at_low": 0.931
+       },
+       {
+        "group": "White",
+        "people": 3397,
+        "cases": 80,
+        "auc": 0.743,
+        "sensitivity_at_low": 0.863
+       },
+       {
+        "group": "Black",
+        "people": 671,
+        "cases": 119,
+        "auc": 0.727,
+        "sensitivity_at_low": 0.966
+       },
+       {
+        "group": "other, including Asian",
+        "people": 686,
+        "cases": 48,
+        "auc": 0.719,
+        "sensitivity_at_low": 0.896
+       }
+      ]
+     }
+    }
+   },
+   "rejected": {
+    "count": {
+     "needs": [
+      "hgb"
+     ],
+     "calibration": [
+      1.01075794347406,
+      0.03005310939589057
+     ],
+     "low": 0.04621,
+     "high": 0.18903,
+     "rounds": 200,
+     "params": {
+      "num_leaves": 15,
+      "min_data_in_leaf": 200
+     },
+     "metrics": {
+      "cv_auc": 0.693,
+      "auc": 0.743,
+      "auc_interval": [
+       0.716,
+       0.771
+      ],
+      "average_precision": 0.17,
+      "at_low": {
+       "flagged": 0.6715,
+       "sensitivity": 0.906,
+       "specificity": 0.3423,
+       "ppv": 0.0747
+      },
+      "at_high": {
+       "flagged": 0.0507,
+       "sensitivity": 0.1912,
+       "specificity": 0.9576,
+       "ppv": 0.2089
+      },
+      "calibration": [
+       {
+        "said": 0.0255,
+        "happened": 0.0042,
+        "people": 721
+       },
+       {
+        "said": 0.0361,
+        "happened": 0.025,
+        "people": 721
+       },
+       {
+        "said": 0.0451,
+        "happened": 0.0194,
+        "people": 721
+       },
+       {
+        "said": 0.0545,
+        "happened": 0.0333,
+        "people": 721
+       },
+       {
+        "said": 0.0661,
+        "happened": 0.0416,
+        "people": 721
+       },
+       {
+        "said": 0.0824,
+        "happened": 0.0736,
+        "people": 720
+       },
+       {
+        "said": 0.1096,
+        "happened": 0.0875,
+        "people": 720
+       },
+       {
+        "said": 0.1944,
+        "happened": 0.1583,
+        "people": 720
+       }
+      ],
+      "decision_curve": [
+       {
+        "level": 0.02,
+        "model": 0.0363,
+        "test_everyone": 0.0361
+       },
+       {
+        "level": 0.05,
+        "model": 0.0192,
+        "test_everyone": 0.0056
+       },
+       {
+        "level": 0.1,
+        "model": 0.0074,
+        "test_everyone": -0.0496
+       },
+       {
+        "level": 0.15,
+        "model": 0.0034,
+        "test_everyone": -0.1114
+       },
+       {
+        "level": 0.2,
+        "model": 0.0013,
+        "test_everyone": -0.1808
+       },
+       {
+        "level": 0.3,
+        "model": 0.0016,
+        "test_everyone": -0.3495
+       },
+       {
+        "level": 0.4,
+        "model": 0.0001,
+        "test_everyone": -0.5744
+       },
+       {
+        "level": 0.5,
+        "model": 0.0,
+        "test_everyone": -0.8893
+       }
+      ],
+      "groups": [
+       {
+        "group": "women",
+        "people": 3134,
+        "cases": 157,
+        "auc": 0.777,
+        "sensitivity_at_low": 0.936
+       },
+       {
+        "group": "men",
+        "people": 2631,
+        "cases": 162,
+        "auc": 0.721,
+        "sensitivity_at_low": 0.877
+       },
+       {
+        "group": "age 18-39",
+        "people": 1595,
+        "cases": 165,
+        "auc": 0.693,
+        "sensitivity_at_low": 0.988
+       },
+       {
+        "group": "age 40-59",
+        "people": 1619,
+        "cases": 103,
+        "auc": 0.673,
+        "sensitivity_at_low": 0.951
+       },
+       {
+        "group": "age 60+",
+        "people": 2551,
+        "cases": 51,
+        "auc": 0.652,
+        "sensitivity_at_low": 0.549
+       },
+       {
+        "group": "Mexican American",
+        "people": 414,
+        "cases": 43,
+        "auc": 0.68,
+        "sensitivity_at_low": 0.977
+       },
+       {
+        "group": "other Hispanic",
+        "people": 597,
+        "cases": 29,
+        "auc": 0.735,
+        "sensitivity_at_low": 0.931
+       },
+       {
+        "group": "White",
+        "people": 3397,
+        "cases": 80,
+        "auc": 0.67,
+        "sensitivity_at_low": 0.787
+       },
+       {
+        "group": "Black",
+        "people": 671,
+        "cases": 119,
+        "auc": 0.696,
+        "sensitivity_at_low": 0.958
+       },
+       {
+        "group": "other, including Asian",
+        "people": 686,
+        "cases": 48,
+        "auc": 0.702,
+        "sensitivity_at_low": 0.896
+       }
+      ]
+     }
+    }
+   }
+  },
+  "diabetes": {
+   "test": "hba1c",
+   "definition": {
+    "from": 6.5
+   },
+   "only": {},
+   "trained_on": {
+    "people": 48516,
+    "cases": 1569,
+    "rounds": [
+     "1999-2000",
+     "2001-2002",
+     "2003-2004",
+     "2005-2006",
+     "2007-2008",
+     "2009-2010",
+     "2011-2012",
+     "2013-2014",
+     "2015-2016",
+     "2017-2020"
+    ]
+   },
+   "tested_on": {
+    "people": 5126,
+    "cases": 152,
+    "rounds": [
+     "2021-2023"
+    ]
+   },
+   "usual": 0.0297,
+   "baseline": {
+    "rule": "glucose alone",
+    "auc": 0.911
+   },
+   "variants": {
+    "count": {
+     "needs": [
+      "hgb"
+     ],
+     "calibration": [
+      0.9970179008739377,
+      -0.006807355127436755
+     ],
+     "low": 0.0199,
+     "high": 0.11185,
+     "rounds": 472,
+     "params": {
+      "num_leaves": 7,
+      "min_data_in_leaf": 200
+     },
+     "metrics": {
+      "cv_auc": 0.816,
+      "auc": 0.81,
+      "auc_interval": [
+       0.781,
+       0.836
+      ],
+      "average_precision": 0.114,
+      "at_low": {
+       "flagged": 0.5357,
+       "sensitivity": 0.9474,
+       "specificity": 0.4769,
+       "ppv": 0.0524
+      },
+      "at_high": {
+       "flagged": 0.0691,
+       "sensitivity": 0.3224,
+       "specificity": 0.9387,
+       "ppv": 0.1384
+      },
+      "calibration": [
+       {
+        "said": 0.0019,
+        "happened": 0.0,
+        "people": 641
+       },
+       {
+        "said": 0.0052,
+        "happened": 0.0016,
+        "people": 641
+       },
+       {
+        "said": 0.0105,
+        "happened": 0.0047,
+        "people": 641
+       },
+       {
+        "said": 0.0181,
+        "happened": 0.014,
+        "people": 641
+       },
+       {
+        "said": 0.0282,
+        "happened": 0.0187,
+        "people": 641
+       },
+       {
+        "said": 0.0428,
+        "happened": 0.0468,
+        "people": 641
+       },
+       {
+        "said": 0.0653,
+        "happened": 0.0469,
+        "people": 640
+       },
+       {
+        "said": 0.1308,
+        "happened": 0.1047,
+        "people": 640
+       }
+      ],
+      "decision_curve": [
+       {
+        "level": 0.02,
+        "model": 0.0178,
+        "test_everyone": 0.0098
+       },
+       {
+        "level": 0.05,
+        "model": 0.0074,
+        "test_everyone": -0.0214
+       },
+       {
+        "level": 0.1,
+        "model": 0.0028,
+        "test_everyone": -0.0782
+       },
+       {
+        "level": 0.15,
+        "model": 0.0002,
+        "test_everyone": -0.1416
+       },
+       {
+        "level": 0.2,
+        "model": 0.0,
+        "test_everyone": -0.2129
+       },
+       {
+        "level": 0.3,
+        "model": -0.0005,
+        "test_everyone": -0.3862
+       },
+       {
+        "level": 0.4,
+        "model": 0.0,
+        "test_everyone": -0.6172
+       },
+       {
+        "level": 0.5,
+        "model": 0.0,
+        "test_everyone": -0.9407
+       }
+      ],
+      "groups": [
+       {
+        "group": "women",
+        "people": 2832,
+        "cases": 76,
+        "auc": 0.793,
+        "sensitivity_at_low": 0.947
+       },
+       {
+        "group": "men",
+        "people": 2294,
+        "cases": 76,
+        "auc": 0.826,
+        "sensitivity_at_low": 0.947
+       },
+       {
+        "group": "age 40-59",
+        "people": 1435,
+        "cases": 45,
+        "auc": 0.8,
+        "sensitivity_at_low": 0.933
+       },
+       {
+        "group": "age 60+",
+        "people": 2088,
+        "cases": 93,
+        "auc": 0.727,
+        "sensitivity_at_low": 0.968
+       },
+       {
+        "group": "Mexican American",
+        "people": 360,
+        "cases": 19,
+        "auc": 0.83,
+        "sensitivity_at_low": 0.842
+       },
+       {
+        "group": "White",
+        "people": 3067,
+        "cases": 74,
+        "auc": 0.831,
+        "sensitivity_at_low": 0.973
+       },
+       {
+        "group": "Black",
+        "people": 568,
+        "cases": 29,
+        "auc": 0.752,
+        "sensitivity_at_low": 0.931
+       },
+       {
+        "group": "other, including Asian",
+        "people": 608,
+        "cases": 16,
+        "auc": 0.812,
+        "sensitivity_at_low": 0.938
+       }
+      ]
+     }
+    },
+    "full": {
+     "needs": [
+      "glucose"
+     ],
+     "calibration": [
+      0.9994333001196648,
+      0.06546640228720972
+     ],
+     "low": 0.02265,
+     "high": 0.09081,
+     "rounds": 439,
+     "params": {
+      "num_leaves": 15,
+      "min_data_in_leaf": 200
+     },
+     "metrics": {
+      "cv_auc": 0.948,
+      "auc": 0.949,
+      "auc_interval": [
+       0.934,
+       0.966
+      ],
+      "average_precision": 0.631,
+      "at_low": {
+       "flagged": 0.2554,
+       "sensitivity": 0.9408,
+       "specificity": 0.7656,
+       "ppv": 0.1092
+      },
+      "at_high": {
+       "flagged": 0.0958,
+       "sensitivity": 0.8224,
+       "specificity": 0.9264,
+       "ppv": 0.2546
+      },
+      "calibration": [
+       {
+        "said": 0.0006,
+        "happened": 0.0,
+        "people": 641
+       },
+       {
+        "said": 0.0015,
+        "happened": 0.0,
+        "people": 641
+       },
+       {
+        "said": 0.0029,
+        "happened": 0.0,
+        "people": 641
+       },
+       {
+        "said": 0.0052,
+        "happened": 0.0047,
+        "people": 641
+       },
+       {
+        "said": 0.009,
+        "happened": 0.0031,
+        "people": 641
+       },
+       {
+        "said": 0.0167,
+        "happened": 0.0078,
+        "people": 641
+       },
+       {
+        "said": 0.0398,
+        "happened": 0.0187,
+        "people": 640
+       },
+       {
+        "said": 0.238,
+        "happened": 0.2031,
+        "people": 640
+       }
+      ],
+      "decision_curve": [
+       {
+        "level": 0.02,
+        "model": 0.023,
+        "test_everyone": 0.0098
+       },
+       {
+        "level": 0.05,
+        "model": 0.0194,
+        "test_everyone": -0.0214
+       },
+       {
+        "level": 0.1,
+        "model": 0.0169,
+        "test_everyone": -0.0782
+       },
+       {
+        "level": 0.15,
+        "model": 0.0154,
+        "test_everyone": -0.1416
+       },
+       {
+        "level": 0.2,
+        "model": 0.0144,
+        "test_everyone": -0.2129
+       },
+       {
+        "level": 0.3,
+        "model": 0.0114,
+        "test_everyone": -0.3862
+       },
+       {
+        "level": 0.4,
+        "model": 0.0097,
+        "test_everyone": -0.6172
+       },
+       {
+        "level": 0.5,
+        "model": 0.0088,
+        "test_everyone": -0.9407
+       }
+      ],
+      "groups": [
+       {
+        "group": "women",
+        "people": 2832,
+        "cases": 76,
+        "auc": 0.956,
+        "sensitivity_at_low": 0.947
+       },
+       {
+        "group": "men",
+        "people": 2294,
+        "cases": 76,
+        "auc": 0.943,
+        "sensitivity_at_low": 0.934
+       },
+       {
+        "group": "age 40-59",
+        "people": 1435,
+        "cases": 45,
+        "auc": 0.951,
+        "sensitivity_at_low": 0.933
+       },
+       {
+        "group": "age 60+",
+        "people": 2088,
+        "cases": 93,
+        "auc": 0.923,
+        "sensitivity_at_low": 0.957
+       },
+       {
+        "group": "Mexican American",
+        "people": 360,
+        "cases": 19,
+        "auc": 0.954,
+        "sensitivity_at_low": 0.895
+       },
+       {
+        "group": "White",
+        "people": 3067,
+        "cases": 74,
+        "auc": 0.967,
+        "sensitivity_at_low": 0.973
+       },
+       {
+        "group": "Black",
+        "people": 568,
+        "cases": 29,
+        "auc": 0.895,
+        "sensitivity_at_low": 0.897
+       },
+       {
+        "group": "other, including Asian",
+        "people": 608,
+        "cases": 16,
+        "auc": 0.939,
+        "sensitivity_at_low": 0.938
+       }
+      ]
+     }
+    }
+   },
+   "rejected": {}
+  },
+  "liver": {
+   "test": "stiffness",
+   "definition": {
+    "from": 8.0
+   },
+   "only": {},
+   "trained_on": {
+    "people": 7463,
+    "cases": 746,
+    "rounds": [
+     "2017-2020"
+    ]
+   },
+   "tested_on": {
+    "people": 5267,
+    "cases": 643,
+    "rounds": [
+     "2021-2023"
+    ]
+   },
+   "usual": 0.1221,
+   "baseline": {
+    "rule": "FIB-4 of 1.3 or more",
+    "auc": 0.601,
+    "flagged": 0.3173,
+    "sensitivity": 0.4383,
+    "specificity": 0.6995,
+    "ppv": 0.1678
+   },
+   "variants": {
+    "count": {
+     "needs": [
+      "platelets"
+     ],
+     "calibration": [
+      1.0659497422909807,
+      0.1596295131718828
+     ],
+     "low": 0.04876,
+     "high": 0.2917,
+     "rounds": 236,
+     "params": {
+      "num_leaves": 15,
+      "min_data_in_leaf": 50
+     },
+     "metrics": {
+      "cv_auc": 0.802,
+      "auc": 0.757,
+      "auc_interval": [
+       0.737,
+       0.777
+      ],
+      "average_precision": 0.35,
+      "at_low": {
+       "flagged": 0.5309,
+       "sensitivity": 0.8274,
+       "specificity": 0.5104,
+       "ppv": 0.1903
+      },
+      "at_high": {
+       "flagged": 0.0727,
+       "sensitivity": 0.2613,
+       "specificity": 0.9535,
+       "ppv": 0.4386
+      },
+      "calibration": [
+       {
+        "said": 0.0142,
+        "happened": 0.0319,
+        "people": 659
+       },
+       {
+        "said": 0.023,
+        "happened": 0.0349,
+        "people": 659
+       },
+       {
+        "said": 0.0325,
+        "happened": 0.0486,
+        "people": 659
+       },
+       {
+        "said": 0.0452,
+        "happened": 0.0729,
+        "people": 658
+       },
+       {
+        "said": 0.0632,
+        "happened": 0.1003,
+        "people": 658
+       },
+       {
+        "said": 0.0918,
+        "happened": 0.1277,
+        "people": 658
+       },
+       {
+        "said": 0.1535,
+        "happened": 0.1793,
+        "people": 658
+       },
+       {
+        "said": 0.3513,
+        "happened": 0.3815,
+        "people": 658
+       }
+      ],
+      "decision_curve": [
+       {
+        "level": 0.02,
+        "model": 0.1031,
+        "test_everyone": 0.1042
+       },
+       {
+        "level": 0.05,
+        "model": 0.0786,
+        "test_everyone": 0.0759
+       },
+       {
+        "level": 0.1,
+        "model": 0.0531,
+        "test_everyone": 0.0245
+       },
+       {
+        "level": 0.15,
+        "model": 0.0372,
+        "test_everyone": -0.0328
+       },
+       {
+        "level": 0.2,
+        "model": 0.0277,
+        "test_everyone": -0.0974
+       },
+       {
+        "level": 0.3,
+        "model": 0.0149,
+        "test_everyone": -0.2542
+       },
+       {
+        "level": 0.4,
+        "model": 0.0076,
+        "test_everyone": -0.4632
+       },
+       {
+        "level": 0.5,
+        "model": 0.0044,
+        "test_everyone": -0.7558
+       }
+      ],
+      "groups": [
+       {
+        "group": "women",
+        "people": 2856,
+        "cases": 313,
+        "auc": 0.756,
+        "sensitivity_at_low": 0.78
+       },
+       {
+        "group": "men",
+        "people": 2411,
+        "cases": 330,
+        "auc": 0.756,
+        "sensitivity_at_low": 0.873
+       },
+       {
+        "group": "age 18-39",
+        "people": 1514,
+        "cases": 116,
+        "auc": 0.794,
+        "sensitivity_at_low": 0.707
+       },
+       {
+        "group": "age 40-59",
+        "people": 1491,
+        "cases": 203,
+        "auc": 0.738,
+        "sensitivity_at_low": 0.778
+       },
+       {
+        "group": "age 60+",
+        "people": 2262,
+        "cases": 324,
+        "auc": 0.723,
+        "sensitivity_at_low": 0.901
+       },
+       {
+        "group": "Mexican American",
+        "people": 383,
+        "cases": 54,
+        "auc": 0.7,
+        "sensitivity_at_low": 0.685
+       },
+       {
+        "group": "other Hispanic",
+        "people": 547,
+        "cases": 50,
+        "auc": 0.828,
+        "sensitivity_at_low": 0.92
+       },
+       {
+        "group": "White",
+        "people": 3083,
+        "cases": 404,
+        "auc": 0.767,
+        "sensitivity_at_low": 0.851
+       },
+       {
+        "group": "Black",
+        "people": 602,
+        "cases": 70,
+        "auc": 0.745,
+        "sensitivity_at_low": 0.886
+       },
+       {
+        "group": "other, including Asian",
+        "people": 652,
+        "cases": 65,
+        "auc": 0.7,
+        "sensitivity_at_low": 0.662
+       }
+      ],
+      "at_rule_workload": {
+       "flagged": 0.3173,
+       "sensitivity": 0.6532,
+       "specificity": 0.7295,
+       "ppv": 0.2513
+      }
+     }
+    },
+    "full": {
+     "needs": [
+      "ast",
+      "alt",
+      "platelets"
+     ],
+     "calibration": [
+      1.0682067396860118,
+      0.14754919542275644
+     ],
+     "low": 0.04794,
+     "high": 0.29959,
+     "rounds": 420,
+     "params": {
+      "num_leaves": 7,
+      "min_data_in_leaf": 50
+     },
+     "metrics": {
+      "cv_auc": 0.844,
+      "auc": 0.788,
+      "auc_interval": [
+       0.769,
+       0.807
+      ],
+      "average_precision": 0.442,
+      "at_low": {
+       "flagged": 0.4507,
+       "sensitivity": 0.8025,
+       "specificity": 0.5982,
+       "ppv": 0.2174
+      },
+      "at_high": {
+       "flagged": 0.0849,
+       "sensitivity": 0.3468,
+       "specificity": 0.9516,
+       "ppv": 0.4989
+      },
+      "calibration": [
+       {
+        "said": 0.0085,
+        "happened": 0.0212,
+        "people": 659
+       },
+       {
+        "said": 0.0143,
+        "happened": 0.0395,
+        "people": 659
+       },
+       {
+        "said": 0.0213,
+        "happened": 0.047,
+        "people": 659
+       },
+       {
+        "said": 0.0323,
+        "happened": 0.0532,
+        "people": 658
+       },
+       {
+        "said": 0.051,
+        "happened": 0.0927,
+        "people": 658
+       },
+       {
+        "said": 0.084,
+        "happened": 0.1018,
+        "people": 658
+       },
+       {
+        "said": 0.1533,
+        "happened": 0.196,
+        "people": 658
+       },
+       {
+        "said": 0.4175,
+        "happened": 0.4255,
+        "people": 658
+       }
+      ],
+      "decision_curve": [
+       {
+        "level": 0.02,
+        "model": 0.0999,
+        "test_everyone": 0.1042
+       },
+       {
+        "level": 0.05,
+        "model": 0.079,
+        "test_everyone": 0.0759
+       },
+       {
+        "level": 0.1,
+        "model": 0.0588,
+        "test_everyone": 0.0245
+       },
+       {
+        "level": 0.15,
+        "model": 0.0454,
+        "test_everyone": -0.0328
+       },
+       {
+        "level": 0.2,
+        "model": 0.0368,
+        "test_everyone": -0.0974
+       },
+       {
+        "level": 0.3,
+        "model": 0.0241,
+        "test_everyone": -0.2542
+       },
+       {
+        "level": 0.4,
+        "model": 0.0178,
+        "test_everyone": -0.4632
+       },
+       {
+        "level": 0.5,
+        "model": 0.0133,
+        "test_everyone": -0.7558
+       }
+      ],
+      "groups": [
+       {
+        "group": "women",
+        "people": 2856,
+        "cases": 313,
+        "auc": 0.799,
+        "sensitivity_at_low": 0.802
+       },
+       {
+        "group": "men",
+        "people": 2411,
+        "cases": 330,
+        "auc": 0.772,
+        "sensitivity_at_low": 0.803
+       },
+       {
+        "group": "age 18-39",
+        "people": 1514,
+        "cases": 116,
+        "auc": 0.802,
+        "sensitivity_at_low": 0.629
+       },
+       {
+        "group": "age 40-59",
+        "people": 1491,
+        "cases": 203,
+        "auc": 0.792,
+        "sensitivity_at_low": 0.793
+       },
+       {
+        "group": "age 60+",
+        "people": 2262,
+        "cases": 324,
+        "auc": 0.757,
+        "sensitivity_at_low": 0.87
+       },
+       {
+        "group": "Mexican American",
+        "people": 383,
+        "cases": 54,
+        "auc": 0.722,
+        "sensitivity_at_low": 0.667
+       },
+       {
+        "group": "other Hispanic",
+        "people": 547,
+        "cases": 50,
+        "auc": 0.867,
+        "sensitivity_at_low": 0.88
+       },
+       {
+        "group": "White",
+        "people": 3083,
+        "cases": 404,
+        "auc": 0.796,
+        "sensitivity_at_low": 0.822
+       },
+       {
+        "group": "Black",
+        "people": 602,
+        "cases": 70,
+        "auc": 0.79,
+        "sensitivity_at_low": 0.829
+       },
+       {
+        "group": "other, including Asian",
+        "people": 652,
+        "cases": 65,
+        "auc": 0.741,
+        "sensitivity_at_low": 0.708
+       }
+      ],
+      "at_rule_workload": {
+       "flagged": 0.3173,
+       "sensitivity": 0.6967,
+       "specificity": 0.7355,
+       "ppv": 0.2681
+      }
+     }
+    }
+   },
+   "rejected": {}
+  }
+ },
+ "not_offered": {
+  "b12": {
+   "test": "b12",
+   "definition": {
+    "below": 200
+   },
+   "only": {},
+   "trained_on": {
+    "people": 14157,
+    "cases": 314,
+    "rounds": [
+     "2003-2004",
+     "2005-2006",
+     "2011-2012"
+    ]
+   },
+   "tested_on": {
+    "people": 5381,
+    "cases": 106,
+    "rounds": [
+     "2013-2014"
+    ]
+   },
+   "usual": 0.0197,
+   "baseline": {
+    "rule": "test only when red cells are large",
+    "flagged": 0.0203,
+    "sensitivity": 0.0189,
+    "specificity": 0.9797,
+    "ppv": 0.0183
+   },
+   "variants": {},
+   "rejected": {
+    "count": {
+     "needs": [
+      "hgb",
+      "mcv"
+     ],
+     "calibration": [
+      1.3221650147568518,
+      1.2080981554799635
+     ],
+     "low": 0.01453,
+     "high": 0.03906,
+     "rounds": 62,
+     "params": {
+      "num_leaves": 7,
+      "min_data_in_leaf": 200
+     },
+     "metrics": {
+      "cv_auc": 0.615,
+      "auc": 0.611,
+      "auc_interval": [
+       0.555,
+       0.663
+      ],
+      "average_precision": 0.029,
+      "at_low": {
+       "flagged": 0.7956,
+       "sensitivity": 0.8962,
+       "specificity": 0.2064,
+       "ppv": 0.0222
+      },
+      "at_high": {
+       "flagged": 0.084,
+       "sensitivity": 0.1509,
+       "specificity": 0.9173,
+       "ppv": 0.0354
+      },
+      "calibration": [
+       {
+        "said": 0.0127,
+        "happened": 0.0089,
+        "people": 673
+       },
+       {
+        "said": 0.0143,
+        "happened": 0.0119,
+        "people": 673
+       },
+       {
+        "said": 0.0159,
+        "happened": 0.0178,
+        "people": 673
+       },
+       {
+        "said": 0.0184,
+        "happened": 0.0149,
+        "people": 673
+       },
+       {
+        "said": 0.0223,
+        "happened": 0.0178,
+        "people": 673
+       },
+       {
+        "said": 0.0264,
+        "happened": 0.0283,
+        "people": 672
+       },
+       {
+        "said": 0.0308,
+        "happened": 0.0298,
+        "people": 672
+       },
+       {
+        "said": 0.0475,
+        "happened": 0.0283,
+        "people": 672
+       }
+      ],
+      "decision_curve": [
+       {
+        "level": 0.02,
+        "model": 0.0031,
+        "test_everyone": -0.0003
+       },
+       {
+        "level": 0.05,
+        "model": -0.0005,
+        "test_everyone": -0.0319
+       },
+       {
+        "level": 0.1,
+        "model": -0.0002,
+        "test_everyone": -0.0892
+       },
+       {
+        "level": 0.15,
+        "model": 0.0,
+        "test_everyone": -0.1533
+       },
+       {
+        "level": 0.2,
+        "model": 0.0,
+        "test_everyone": -0.2254
+       },
+       {
+        "level": 0.3,
+        "model": 0.0,
+        "test_everyone": -0.4004
+       },
+       {
+        "level": 0.4,
+        "model": 0.0,
+        "test_everyone": -0.6338
+       },
+       {
+        "level": 0.5,
+        "model": 0.0,
+        "test_everyone": -0.9606
+       }
+      ],
+      "groups": [
+       {
+        "group": "women",
+        "people": 2793,
+        "cases": 60,
+        "auc": 0.543,
+        "sensitivity_at_low": 0.9
+       },
+       {
+        "group": "men",
+        "people": 2588,
+        "cases": 46,
+        "auc": 0.679,
+        "sensitivity_at_low": 0.891
+       },
+       {
+        "group": "age 18-39",
+        "people": 1869,
+        "cases": 23,
+        "auc": 0.533,
+        "sensitivity_at_low": 0.522
+       },
+       {
+        "group": "age 40-59",
+        "people": 1826,
+        "cases": 31,
+        "auc": 0.554,
+        "sensitivity_at_low": 1.0
+       },
+       {
+        "group": "age 60+",
+        "people": 1686,
+        "cases": 52,
+        "auc": 0.548,
+        "sensitivity_at_low": 1.0
+       },
+       {
+        "group": "White",
+        "people": 2337,
+        "cases": 49,
+        "auc": 0.586,
+        "sensitivity_at_low": 0.898
+       },
+       {
+        "group": "Black",
+        "people": 1057,
+        "cases": 19,
+        "auc": 0.647,
+        "sensitivity_at_low": 0.947
+       },
+       {
+        "group": "other, including Asian",
+        "people": 766,
+        "cases": 18,
+        "auc": 0.453,
+        "sensitivity_at_low": 0.722
+       }
+      ],
+      "at_rule_workload": {
+       "flagged": 0.0204,
+       "sensitivity": 0.0377,
+       "specificity": 0.9799,
+       "ppv": 0.0364
+      }
+     }
+    },
+    "full": {
+     "needs": [
+      "hgb",
+      "mcv"
+     ],
+     "calibration": [
+      1.0673718016703695,
+      0.27769535065369305
+     ],
+     "low": 0.01326,
+     "high": 0.0467,
+     "rounds": 162,
+     "params": {
+      "num_leaves": 7,
+      "min_data_in_leaf": 50
+     },
+     "metrics": {
+      "cv_auc": 0.672,
+      "auc": 0.683,
+      "auc_interval": [
+       0.634,
+       0.734
+      ],
+      "average_precision": 0.053,
+      "at_low": {
+       "flagged": 0.7538,
+       "sensitivity": 0.934,
+       "specificity": 0.2499,
+       "ppv": 0.0244
+      },
+      "at_high": {
+       "flagged": 0.0743,
+       "sensitivity": 0.1792,
+       "specificity": 0.9278,
+       "ppv": 0.0475
+      },
+      "calibration": [
+       {
+        "said": 0.0097,
+        "happened": 0.003,
+        "people": 673
+       },
+       {
+        "said": 0.0122,
+        "happened": 0.0074,
+        "people": 673
+       },
+       {
+        "said": 0.0147,
+        "happened": 0.0163,
+        "people": 673
+       },
+       {
+        "said": 0.0175,
+        "happened": 0.0163,
+        "people": 673
+       },
+       {
+        "said": 0.021,
+        "happened": 0.0134,
+        "people": 673
+       },
+       {
+        "said": 0.026,
+        "happened": 0.0223,
+        "people": 672
+       },
+       {
+        "said": 0.0334,
+        "happened": 0.0387,
+        "people": 672
+       },
+       {
+        "said": 0.0571,
+        "happened": 0.0402,
+        "people": 672
+       }
+      ],
+      "decision_curve": [
+       {
+        "level": 0.02,
+        "model": 0.005,
+        "test_everyone": -0.0003
+       },
+       {
+        "level": 0.05,
+        "model": 0.0003,
+        "test_everyone": -0.0319
+       },
+       {
+        "level": 0.1,
+        "model": 0.0,
+        "test_everyone": -0.0892
+       },
+       {
+        "level": 0.15,
+        "model": -0.0,
+        "test_everyone": -0.1533
+       },
+       {
+        "level": 0.2,
+        "model": 0.0002,
+        "test_everyone": -0.2254
+       },
+       {
+        "level": 0.3,
+        "model": 0.0,
+        "test_everyone": -0.4004
+       },
+       {
+        "level": 0.4,
+        "model": 0.0,
+        "test_everyone": -0.6338
+       },
+       {
+        "level": 0.5,
+        "model": 0.0,
+        "test_everyone": -0.9606
+       }
+      ],
+      "groups": [
+       {
+        "group": "women",
+        "people": 2793,
+        "cases": 60,
+        "auc": 0.669,
+        "sensitivity_at_low": 0.967
+       },
+       {
+        "group": "men",
+        "people": 2588,
+        "cases": 46,
+        "auc": 0.695,
+        "sensitivity_at_low": 0.891
+       },
+       {
+        "group": "age 18-39",
+        "people": 1869,
+        "cases": 23,
+        "auc": 0.728,
+        "sensitivity_at_low": 0.739
+       },
+       {
+        "group": "age 40-59",
+        "people": 1826,
+        "cases": 31,
+        "auc": 0.617,
+        "sensitivity_at_low": 0.968
+       },
+       {
+        "group": "age 60+",
+        "people": 1686,
+        "cases": 52,
+        "auc": 0.629,
+        "sensitivity_at_low": 1.0
+       },
+       {
+        "group": "White",
+        "people": 2337,
+        "cases": 49,
+        "auc": 0.622,
+        "sensitivity_at_low": 0.939
+       },
+       {
+        "group": "Black",
+        "people": 1057,
+        "cases": 19,
+        "auc": 0.774,
+        "sensitivity_at_low": 1.0
+       },
+       {
+        "group": "other, including Asian",
+        "people": 766,
+        "cases": 18,
+        "auc": 0.613,
+        "sensitivity_at_low": 0.778
+       }
+      ],
+      "at_rule_workload": {
+       "flagged": 0.0204,
+       "sensitivity": 0.0566,
+       "specificity": 0.9803,
+       "ppv": 0.0545
+      }
+     }
+    }
+   }
+  }
+ },
+ "sha256": {
+  "iron-count.txt.gz": "509dc9e8492ab3fd63a280a00ea227667ccac496d2293975235e954a7de7c64d",
+  "iron-full.txt.gz": "fe46366341f2f8659b6c19d8bf91ce0ece97bd1fb9f09e7f15ea4c0e645a14ba",
+  "vitamin_d-full.txt.gz": "760b42e210589ff32e1c5f39894bef0657f4ff7806591b0924a7bfa0cce340a9",
+  "diabetes-count.txt.gz": "b21098e8761024c0af796f06de6c6805da5f7c462397dcc0559f67fbf533c6f3",
+  "diabetes-full.txt.gz": "66e929e90f26bcba9ea96a26440fd67828f8be1b39ffc63d28a0a35e10aa604a",
+  "liver-count.txt.gz": "09400b7ed0ac2f0cbbdb1b60bf25f31ad518df18c93917161302da5cc7cf8f61",
+  "liver-full.txt.gz": "09413392947db87ae6fc71ef37c1422a86247c9cae8e1dc4db6b2714933fa5d4"
+ }
+}

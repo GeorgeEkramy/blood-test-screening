@@ -1,0 +1,52 @@
+# What each screen looks for. The label always comes from a different test than the inputs.
+# Every round named under train is older than the one under test.
+folds: 5
+seed: 0
+# A screen is offered only if cross-validation on the training rounds reaches this; the test rounds play no part.
+ship_if_cv_auc_at_least: 0.70
+# The two marks, set on out-of-fold predictions of the training rounds.
+sensitivity: 0.90  # below the low mark: 9 in 10 people with the problem score higher than this
+specificity: 0.95  # above the high mark: 19 in 20 people without it score lower than this
+min_chemistry: 6  # the richer model is used from this many chemistry results
+
+lightgbm: {objective: binary, metric: auc, learning_rate: 0.02, feature_fraction: 0.7, bagging_fraction: 0.8, bagging_freq: 1, lambda_l2: 1.0, verbose: -1}
+grid:
+  num_leaves: [7, 15, 31]
+  min_data_in_leaf: [50, 200]
+max_rounds: 3000
+patience: 100
+
+targets:
+  iron:
+    test: ferritin
+    below: 15  # WHO: iron deficiency in adults
+    # The later round measured ferritin in women of 18-49 only: nobody else could be checked, so nobody else is offered it.
+    only: {sex: female, max_age: 49}
+    train: [2003-2004, 2005-2006, 2007-2008, 2009-2010, 2015-2016, 2017-2020]
+    test_rounds: [2021-2023]
+    needs: {count: [hgb, mcv], full: [hgb, mcv]}
+  vitamin_d:
+    test: vitamin_d
+    below: 12  # ng/mL (30 nmol/L): deficiency, US Institute of Medicine
+    train: [2011-2012, 2013-2014, 2015-2016, 2017-2018]
+    test_rounds: [2021-2023]
+    needs: {count: [hgb], full: [hgb]}
+  diabetes:
+    test: hba1c
+    from: 6.5  # American Diabetes Association
+    undiagnosed_only: true  # people already told they have diabetes are left out
+    train: [1999-2000, 2001-2002, 2003-2004, 2005-2006, 2007-2008, 2009-2010, 2011-2012, 2013-2014, 2015-2016, 2017-2020]
+    test_rounds: [2021-2023]
+    needs: {count: [hgb], full: [glucose]}
+  liver:
+    test: stiffness
+    from: 8.0  # kPa: significant scarring, the usual level for referral
+    train: [2017-2020]
+    test_rounds: [2021-2023]
+    needs: {count: [platelets], full: [ast, alt, platelets]}
+  b12:
+    test: b12
+    below: 200  # pg/mL
+    train: [2003-2004, 2005-2006, 2011-2012]
+    test_rounds: [2013-2014]
+    needs: {count: [hgb, mcv], full: [hgb, mcv]}
