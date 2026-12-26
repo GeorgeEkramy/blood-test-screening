@@ -107,6 +107,14 @@ export function Results({ assessment, tests, sex, pregnant }: Props) {
         )}
       </Card>
 
+      {assessment.haemoglobin_limit !== null && (
+        <p className="rounded-xl border border-line bg-surface p-4 text-sm">
+          {t("Anaemia is judged here as haemoglobin below {limit} g/dL, adjusted for what you told us (World Health Organization, 2024).", {
+            limit: decimal(assessment.haemoglobin_limit, 1),
+          })}
+        </p>
+      )}
+
       {flags.length > 0 && (
         <Card title={t("Outside the usual range")} hint={t("The range printed on your own report takes precedence.")}>
           <Table caption={t("Outside the usual range")} head={[t("Test"), t("Result"), t("Usual range")]}>
@@ -121,7 +129,7 @@ export function Results({ assessment, tests, sex, pregnant }: Props) {
                     {t(STATUS[flag.status])}
                   </span>
                 </td>
-                <td>{tests[flag.analyte] ? usualRange(tests[flag.analyte]!, sex) : ""}</td>
+                <td>{tests[flag.analyte] ? usualRange(tests[flag.analyte]!, sex, [flag.low, flag.high]) : ""}</td>
               </tr>
             ))}
           </Table>

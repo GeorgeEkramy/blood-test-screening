@@ -12,8 +12,8 @@ export function useTests() {
 export const unitName = (unit: string) => unit.replace(/^urea /, "");
 
 /** "12 – 15.5 g/dL", "< 200 mg/dL"; empty when there is no usual range. Numbers keep their order in Arabic. */
-export function usualRange(test: Test, sex: Sex) {
-  const [low, high] = test[sex];
+export function usualRange(test: Test, sex: Sex, limits: [number | null, number | null] = test[sex]) {
+  const [low, high] = limits;
   if (low === null && high === null) return "";
   const range = low === null ? `< ${decimal(high!)}` : high === null ? `> ${decimal(low)}` : `${decimal(low)} – ${decimal(high)}`;
   return `\u2066${range} ${unitName(test.unit)}\u2069`;

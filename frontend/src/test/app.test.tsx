@@ -58,6 +58,7 @@ const ASSESSMENT = {
   screens: [{ target: "iron", test: "ferritin", probability: 0.62, band: "likely", usual: 0.13, variant: "count", reasons: [["mcv", 1.2], ["age", -0.3]] }],
   computed: { mentzer: 12.14 },
   next_tests: ["ferritin", "electrophoresis"],
+  haemoglobin_limit: null,
 };
 const REPORT = (id: number, taken_on: string, hgb: number) => ({ id, person: "", taken_on, urgency: "watch", values: { hgb }, age: 30, male: false, pregnant: false, created_at: `${taken_on}T10:00:00Z` });
 
