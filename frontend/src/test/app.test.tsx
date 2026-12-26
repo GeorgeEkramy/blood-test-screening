@@ -78,6 +78,7 @@ describe("reading a blood test", () => {
     await user.click(screen.getByRole("button", { name: "Read my results" }));
 
     expect(await screen.findByRole("heading", { name: "What this blood test says" })).toHaveFocus();
+    expect(screen.getByText("The protein in red cells that carries oxygen.")).toBeVisible(); // what a flagged test is
     expect(screen.getByText("Anaemia with small red cells")).toBeInTheDocument();
     expect(screen.getByText("Possible reasons: lack of iron or thalassaemia trait (inherited, usually harmless)")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Iron deficiency" })).toBeInTheDocument();

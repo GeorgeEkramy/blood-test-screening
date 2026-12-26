@@ -6,7 +6,7 @@ import { usualRange } from "../lib/blood";
 import { reminder } from "../lib/calendar";
 import { chance, decimal, listOf } from "../lib/format";
 import type { Assessment, Band, Finding, Flag, Screen, Sex, Test, Urgency } from "../lib/types";
-import { BANDS, CAUSES, FINDINGS, SCREENS, testName, URGENCY } from "../lib/words";
+import { ABOUT, BANDS, CAUSES, FINDINGS, SCREENS, testName, URGENCY } from "../lib/words";
 import { msg, t } from "../i18n";
 import { Badge, Bar, Button, Card, Select, Table } from "./ui";
 
@@ -154,6 +154,7 @@ export function Results({ assessment, tests, sex, pregnant }: Props) {
               <tr key={flag.analyte}>
                 <th scope="row" className="px-3 py-2.5 text-start font-medium">
                   {testName(flag.analyte)}
+                  <About of={flag.analyte} />
                 </th>
                 <td>
                   <span className="inline-flex items-center gap-1 whitespace-nowrap">
@@ -175,6 +176,9 @@ export function Results({ assessment, tests, sex, pregnant }: Props) {
               <div key={key}>
                 <dt className="text-ink-soft">{testName(key)}</dt>
                 <dd className="tabular font-mono text-lg font-semibold">{decimal(value)}</dd>
+                <dd>
+                  <About of={key} />
+                </dd>
               </div>
             ))}
           </dl>
@@ -183,6 +187,9 @@ export function Results({ assessment, tests, sex, pregnant }: Props) {
     </div>
   );
 }
+
+/** What the test is, for somebody who has only the short name on their report. */
+const About = ({ of }: { of: string }) => (ABOUT[of] ? <span className="block text-xs font-normal text-ink-soft">{t(ABOUT[of])}</span> : null);
 
 function ScreenItem({ screen }: { screen: Screen }) {
   return (
