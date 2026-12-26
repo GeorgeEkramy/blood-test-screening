@@ -76,6 +76,7 @@
  "Lowers the chance: {input}": "降低可能性：{input}",
  "Want to see how your numbers change over time?": "想看看数值随时间的变化吗？",
  "Create a free account to keep your results": "创建免费账户保存结果",
+ "The demo is shared, so nothing can be saved in it. Create your own account to keep your results.": "演示账户为公用账户，因此无法在其中保存任何内容。请创建自己的账户来保存结果。",
  "Keep these results": "保存这些结果",
  "Saved encrypted. Only you can see them.": "加密保存，只有您能查看。",
  "Whose results (optional)": "谁的结果（可选）",

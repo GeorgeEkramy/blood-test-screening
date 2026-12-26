@@ -67,6 +67,19 @@ def test_a_visitor_reads_the_admin_screens_without_seeing_other_people(hosted):
     assert events and all(e["ip"] == "" and e["actor"] == "demo-visitor" for e in events)
 
 
+def test_the_shared_demo_shows_examples_and_keeps_nothing_of_a_visitor(hosted):
+    session = hosted.post("/api/v1/auth/demo", headers=CSRF).json()
+    token = {"Authorization": f"Bearer {session['access_token']}"}
+
+    listed = hosted.get("/api/v1/reports", headers=token).json()
+    assert listed["total"] == 4 and {r["person"] for r in listed["items"]} == {"Example"}
+    mine = {"age": 30, "sex": "female", "values": {"hgb": {"value": 9}}, "taken_on": "2026-01-01"}
+    refused = hosted.post("/api/v1/reports", json=mine, headers=token)
+    assert refused.status_code == 403 and "shared" in refused.json()["message"]
+    assert hosted.delete(f"/api/v1/reports/{listed['items'][0]['id']}", headers=token).status_code == 403
+    assert hosted.get("/api/v1/reports", headers=token).json()["total"] == 4
+
+
 def test_the_demo_is_closed_unless_asked_for(client):
     assert client.get("/api/v1/auth/options").json() == {"demo": False, "signup": False}
     assert client.post("/api/v1/auth/demo", headers=CSRF).status_code == 404

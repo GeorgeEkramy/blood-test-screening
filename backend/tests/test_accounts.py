@@ -73,7 +73,7 @@ def test_health_values_are_not_readable_in_the_database(site):
     add_report(site, "mona", hgb=7.77)
 
     with site.app.state.sessions() as session:
-        stored = session.scalars(select(ReportRow)).one()
+        stored = session.scalars(select(ReportRow).where(ReportRow.created_by == "mona")).one()
 
     assert "7.77" not in stored.sealed and "hgb" not in stored.sealed
 

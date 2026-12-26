@@ -32,6 +32,14 @@ export function SaveReport({ reading }: { reading: Reading }) {
     );
   }
 
+  if (session.username === "demo-visitor") {
+    return (
+      <Card className="print:hidden">
+        <p className="text-sm">{t("The demo is shared, so nothing can be saved in it. Create your own account to keep your results.")}</p>
+      </Card>
+    );
+  }
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);

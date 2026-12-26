@@ -9,7 +9,7 @@ from hemoscope_ml.rules import Circumstances
 
 from ...domain.entities import Report, Severity
 from ...services.reading import canonical
-from ..deps import Reports, user_limit
+from ..deps import OwnAccount, Reports, user_limit
 from ..schemas import PersonName, ReportDetail, ReportPage, ReportRequest, ReportSummary
 from ..spreadsheet import csv_download
 from .assess import reading
@@ -24,7 +24,7 @@ def _detail(request: Request, report: Report) -> ReportDetail:
     return ReportDetail(**ReportSummary.model_validate(report).model_dump(), assessment=assessment)
 
 
-@router.post("", status_code=201, dependencies=[user_limit("limit_predict")])
+@router.post("", status_code=201, dependencies=[OwnAccount, user_limit("limit_predict")])
 def save(body: ReportRequest, reports: Reports, request: Request) -> ReportDetail:
     values = canonical({key: (m.value, m.unit) for key, m in body.values.items()})
     male = body.sex == "male"
@@ -80,6 +80,6 @@ def one(report_id: int, reports: Reports, request: Request) -> ReportDetail:
     return _detail(request, reports.get(report_id))
 
 
-@router.delete("/{report_id}", status_code=204)
+@router.delete("/{report_id}", status_code=204, dependencies=[OwnAccount])
 def remove(report_id: int, reports: Reports) -> None:
     reports.remove(report_id)
