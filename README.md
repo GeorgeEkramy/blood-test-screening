@@ -66,6 +66,8 @@ flowchart LR
 - **Moves the anaemia limit** for pregnancy (by trimester), smoking and the altitude you live at, with the
   World Health Organization's 2024 tables.
 - **Keeps a history** if you want an account; reading a test needs none.
+- **Says whether a change is real**: two results are compared against how much that test moves on its own in
+  one healthy person (the reference change value).
 
 ## How good is it
 
