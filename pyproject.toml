@@ -29,6 +29,7 @@ dependencies = [
 
 [project.optional-dependencies]
 train = [
+    "babel>=2.17",
     "matplotlib>=3.10",
     "pyarrow>=21",
     "pyyaml>=6.0",
