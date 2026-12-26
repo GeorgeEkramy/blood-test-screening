@@ -41,18 +41,46 @@ class Finding:
     tests: tuple[str, ...] = ()  # what would settle it
 
 
-def limits(key: str, male: bool, pregnant: bool = False) -> tuple[float | None, float | None]:
-    if pregnant and key == "hgb":
-        return 11.0, ANALYTES[key].female[1]
-    return ANALYTES[key].male if male else ANALYTES[key].female
+# World Health Organization, "Guideline on haemoglobin cutoffs to define anaemia", 2024.
+PREGNANCY = {1: 11.0, 2: 10.5, 3: 11.0}  # g/dL; table 2
+ELEVATION = (0, 0.4, 0.8, 1.1, 1.4, 1.8, 2.1, 2.5, 2.9, 3.3)  # g/dL per 500 m from sea level; table 4
 
 
-def flags(values: dict[str, float], male: bool, pregnant: bool = False) -> list[Flag]:
+@dataclass(frozen=True)
+class Circumstances:
+    """What moves the haemoglobin limits."""
+
+    pregnant: bool = False
+    trimester: int | None = None  # 1 to 3; unknown is read as 1 and 3, the higher limit
+    cigarettes: int = 0  # a day
+    elevation: int = 0  # metres above sea level where the person lives
+
+    def shift(self) -> float:
+        """g/dL to add to the limits: smokers (table 5) and people living high up carry more haemoglobin."""
+        smoking = (
+            0.6 if self.cigarettes >= 20 else 0.5 if self.cigarettes >= 10 else 0.3 if self.cigarettes else 0
+        )
+        return round(smoking + ELEVATION[min(self.elevation // 500, len(ELEVATION) - 1)], 1)
+
+
+USUAL = Circumstances()
+
+
+def limits(key: str, male: bool, person: Circumstances = USUAL) -> tuple[float | None, float | None]:
+    low, high = ANALYTES[key].male if male else ANALYTES[key].female
+    if key != "hgb":
+        return low, high
+    if person.pregnant:
+        low = PREGNANCY[person.trimester or 1]
+    return round(low + person.shift(), 1), round(high + person.shift(), 1)
+
+
+def flags(values: dict[str, float], male: bool, person: Circumstances = USUAL) -> list[Flag]:
     out = []
     for key, value in values.items():
         if ANALYTES[key].group == "body":
             continue
-        low, high = limits(key, male, pregnant)
+        low, high = limits(key, male, person)
         under, over = CRITICAL.get(key, (None, None))
         if under is not None and value < under:
             out.append(Flag(key, "critical_low", low, high))
@@ -79,10 +107,12 @@ def computed(values: dict[str, float], age: float, male: bool) -> dict[str, floa
     return out
 
 
-def findings(values: dict[str, float], age: float, male: bool, pregnant: bool = False) -> list[Finding]:
+def findings(
+    values: dict[str, float], age: float, male: bool, person: Circumstances = USUAL
+) -> list[Finding]:
     out: list[Finding] = []
     worked = computed(values, age, male)
-    status = {f.analyte: f.status for f in flags(values, male, pregnant)}
+    status = {f.analyte: f.status for f in flags(values, male, person)}
 
     def add(code, urgency, analytes, causes=(), tests=()):
         # A test already given cannot be the next one to order.

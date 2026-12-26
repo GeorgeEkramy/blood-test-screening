@@ -16,14 +16,15 @@ class Assessment:
     screens: list[Screen]
     computed: dict[str, float]
     next_tests: list[str]  # most useful first
+    haemoglobin_limit: float | None  # the anaemia limit used, only when something moved it
 
 
 def assess(
-    values: dict[str, float], age: float, male: bool, pregnant: bool, screens: Screens | None
+    values: dict[str, float], age: float, male: bool, person: rules.Circumstances, screens: Screens | None
 ) -> Assessment:
-    findings = sorted(rules.findings(values, age, male, pregnant), key=lambda f: -RANK[f.urgency])
+    findings = sorted(rules.findings(values, age, male, person), key=lambda f: -RANK[f.urgency])
     # The models learnt from adults who were not pregnant: for anyone else they say nothing.
-    screened = screens.assess(values, age, male) if screens and not pregnant else []
+    screened = screens.assess(values, age, male) if screens and not person.pregnant else []
 
     wanted = [test for finding in findings for test in finding.tests]
     for band in ("likely", "uncertain"):
@@ -31,11 +32,13 @@ def assess(
     urgency = max((f.urgency for f in findings), key=RANK.get, default="ok")
     if urgency in ("info", "ok"):
         urgency = "watch" if any(s.band == "likely" for s in screened) else "ok"
+    limit = rules.limits("hgb", male, person)[0]
     return Assessment(
         urgency,
-        rules.flags(values, male, pregnant),
+        rules.flags(values, male, person),
         findings,
         screened,
         {k: round(v, 2) for k, v in rules.computed(values, age, male).items()},
         list(dict.fromkeys(wanted)),
+        limit if "hgb" in values and limit != rules.limits("hgb", male)[0] else None,
     )
