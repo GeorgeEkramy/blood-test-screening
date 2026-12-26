@@ -72,3 +72,6 @@ memory/
 Thumbs.db
 
 .vercel
+
+# CatBoost writes its training log where it runs
+catboost_info/
