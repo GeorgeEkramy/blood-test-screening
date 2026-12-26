@@ -64,6 +64,7 @@ flowchart LR
   then haemoglobin electrophoresis, because thalassaemia trait is common and iron would not help it).
 - **Estimates what nobody measured**, and says "cannot tell" when it cannot.
 - **Explains itself**: which inputs moved each estimate, and how common the problem was in the test group.
+- **Says what each result is**, in one plain sentence, beside the ones outside the usual range.
 - **Flags results that cannot wait.**
 - **Reminds you** to test again: a calendar file, made on your device.
 - **Moves the anaemia limit** for pregnancy (by trimester), smoking and the altitude you live at, with the
