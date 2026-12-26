@@ -146,6 +146,16 @@ if json.loads(request("GET", "/api/v1/auth/options")[2])["signup"]:
     gone = request("POST", "/api/v1/auth/delete", {"password": account["password"]}, mine)[0]
     check("and can be deleted", gone == 204)
 
+heart = {
+    "country": "EG",
+    "age": 60,
+    "sex": "male",
+    "pressure": 150,
+    "cholesterol": {"value": 5.5, "unit": "mmol/L"},
+}
+status, _, body = request("POST", "/api/v1/heart", heart)
+check("heart risk is worked out", status == 200 and 0 < json.loads(body)["risk"] < 1)
+
 check("oversized body is refused", status_for_size("/api/v1/assess", 2_000_000, {}) == 413)
 
 # A new forged address on every attempt must not reset the limit, on any replica.

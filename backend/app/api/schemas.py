@@ -162,6 +162,24 @@ class ReportRequest(AssessRequest):
         return day
 
 
+class HeartRequest(Strict):
+    country: Annotated[str, StringConstraints(pattern=r"^[A-Z]{2}$")]
+    age: int = Field(ge=40, le=80)  # the ages the equations are for
+    sex: Literal["male", "female"]
+    pressure: int = Field(ge=70, le=250)  # the top (systolic) number, mmHg
+    smoker: bool = False
+    diabetes: bool = False
+    cholesterol: Measurement | None = None
+    bmi: float | None = Field(None, ge=10, le=80)
+
+
+class HeartView(BaseModel):
+    risk: float
+    measure: Literal["cholesterol", "bmi"]
+    without_smoking: float | None
+    at_pressure_120: float | None
+
+
 class FlagView(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     analyte: str

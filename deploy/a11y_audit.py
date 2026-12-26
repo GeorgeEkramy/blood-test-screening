@@ -125,6 +125,19 @@ def read_example(audit: Audit, page, label: str, say: Say) -> None:
     audit.check(page, f"{label} result")
 
 
+def heart_risk(audit: Audit, page, base: str, label: str, say: Say) -> None:
+    page.goto(f"{base}/heart")
+    page.get_by_label(say("Age"), exact=True).fill("60")
+    page.get_by_label(say("Blood pressure, top number (mmHg)"), exact=True).fill("150")
+    page.get_by_label(say("Cholesterol, total"), exact=True).fill("213")
+    page.get_by_label(say("I smoke"), exact=True).check()
+    audit.check(page, f"{label} heart form")
+    page.get_by_role("button", name=say("Work out my risk")).click()
+    page.get_by_role("heading", name=say("Your result")).wait_for()
+    audit.check(page, f"{label} heart result")
+    audit.walk_focus(page, f"{label} heart focus", steps=25)
+
+
 def console(audit: Audit, page, base: str, label: str, say: Say, password: str) -> None:
     page.goto(f"{base}/")
     page.get_by_role("heading", level=1, name=say("Read a blood test")).wait_for()
@@ -136,6 +149,7 @@ def console(audit: Audit, page, base: str, label: str, say: Say, password: str) 
     audit.check(page, f"{label} every field")
     read_example(audit, page, label, say)
     audit.walk_focus(page, f"{label} result focus", steps=25)
+    heart_risk(audit, page, base, label, say)
 
     page.goto(f"{base}/history")
     page.get_by_text(say("This page needs an account.")).wait_for()
