@@ -1,1 +1,1 @@
-"""Fraud detection API."""
+"""Hemoscope API: blood test reading."""
