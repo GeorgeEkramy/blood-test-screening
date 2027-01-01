@@ -12,6 +12,11 @@
 > **Not a medical device.** It suggests which test is worth asking a doctor about. It does not diagnose, and
 > it never says that somebody is healthy.
 
+![A walkthrough of Hemoscope: a pasted report is read, its results show what may be hiding and which test to ask for, heart risk is worked out, saved results are compared over time, the measured figures are shown, and a test is read in Arabic in the dark theme](docs/demo.webp)
+
+[The same in full quality (MP4, about a minute)](docs/demo.mp4). Recorded from the live site by
+[`deploy/record_demo.py`](deploy/record_demo.py); record it again when the app changes.
+
 ![A blood test read: what it shows, which tests to ask for, and what may be hiding](docs/screenshots/result.png)
 
 | Over time | In Arabic, right to left | On a phone |
@@ -266,6 +271,7 @@ PYTHONPATH=backend:ml pytest
 cd frontend && npx tsc --noEmit && npx eslint . && npx vitest run
 python deploy/smoke_test.py http://localhost:8080      # a running site, over HTTP
 python deploy/a11y_audit.py http://localhost:8080 frontend/node_modules/axe-core/axe.min.js
+python deploy/record_demo.py                              # record the README's video from the live site
 ```
 
 ## Limits
